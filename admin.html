@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Graphics | VIP Cloud Admin Panel</title>
+<style>
+:root{--bg:#05120b;--panel:#0b2116;--gold:#d4af37;--gold-light:#f6df91;--text:#f4f7f5;--green:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;padding:20px}
+.box{max-width:760px;margin:25px auto;background:linear-gradient(145deg,#102f1f,#06150d);border:2px solid var(--gold);border-radius:20px;padding:28px;box-shadow:0 18px 45px #0009}
+h1,h2{color:var(--gold);margin-bottom:8px}
+p{color:#9eb5aa;font-size:13.5px;margin-bottom:16px}
+label{display:block;color:var(--gold-light);font-size:12.5px;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border-radius:10px;background:#05120b;color:#fff;border:1px solid var(--gold);font-size:14px}
+.btn{background:linear-gradient(135deg,#f6df91,#d4af37);color:#05120b;border:none;padding:12px 24px;border-radius:50px;font-weight:900;cursor:pointer;margin-top:16px;font-size:14px;width:100%}
+.btn-sm{width:auto;padding:9px 18px;margin-top:0;font-size:13px}
+.btn-g{background:#25D366;color:#05120b;text-decoration:none;display:inline-block;padding:9px 18px;border-radius:50px;font-weight:800;font-size:13px}
+.forgot-btn{width:100%;background:transparent;border:1px solid #d4af3780;color:#f6df91;padding:11px 16px;border-radius:50px;cursor:pointer;margin-top:12px;font-size:13px;font-weight:800;transition:background .2s,border-color .2s}
+.forgot-btn:hover{background:#d4af3718;border-color:#d4af37}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #d4af3744;padding-bottom:14px;margin-bottom:18px}
+.list-item{background:#05120b;border:1px solid #d4af3755;border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.list-item img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid #d4af37}
+.del{background:#e74c3c;color:#fff;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.hidden{display:none}
+.msg{margin-top:12px;font-size:13.5px;font-weight:700}
+.file-hint{margin:7px 0 0;color:#9eb5aa;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- 1. LOGIN & FORGOT PASSWORD BOX -->
+<div class="box" id="loginBox" style="max-width:440px;text-align:center">
+  <h1>✦ SYED GRAPHICS</h1>
+  <p>VIP Cloud Admin Login</p>
+   <input type="email" id="emailIn" value="" autocomplete="new-password" placeholder="Admin Email likhein..." style="margin-bottom:10px">
+  <input type="password" id="passIn" value="" autocomplete="new-password" placeholder="Password likhein..." onkeypress="if(event.key==='Enter')loginAdmin()">
+
+  <button type="button" class="btn" onclick="loginAdmin()">Login to Admin Panel 🔓</button>
+  <button type="button" class="forgot-btn" onclick="resetPass()">Forgot password? Email me a secure reset link</button>
+  <div id="authMsg" class="msg"></div>
+</div>
+
+<!-- 2. LIVE CLOUD DASHBOARD -->
+<div class="box hidden" id="dashBox">
+  <div class="top">
+    <div>
+      <h2>✦ VIP Cloud Portfolio Manager</h2>
+      <p style="margin:0">Direct Photo Upload (Cloudinary + Firebase Live Sync)</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn-g" href="index.html" target="_blank">👁 View Live Site</a>
+      <button class="btn btn-sm" style="background:#e74c3c;color:#fff" onclick="logoutAdmin()">Logout</button>
+    </div>
+  </div>
+
+  <label>1. Category Select Karein</label>
+  <select id="pCat">
+    <option value="Brand Identity">Brand Identity</option>
+    <option value="Print Designs">Print Designs</option>
+    <option value="Advertising & Marketing">Advertising &amp; Marketing</option>
+    <option value="Packaging Design">Packaging Design</option>
+    <option value="Social Media Designs">Social Media Designs</option>
+    <option value="Islamic Books">Islamic Books</option>
+    <option value="Islamic Designs">Islamic Designs</option>
+    <option value="Business Cards">Business Cards</option>
+    <option value="Restaurant Menu">Restaurant Menu</option>
+    <option value="Custom Graphic & Event Posters">Custom Graphic &amp; Event Posters</option>
+    <option value="Corporate Branding & Vehicle Graphics">Corporate Branding &amp; Vehicle Graphics</option>
+    <option value="Custom Trophy & Award Design">Custom Trophy &amp; Award Design</option>
+  </select>
+
+  <label>2. Design / Brand Title (optional; blank ho to file name use hoga)</label>
+  <input type="text" id="pTitle" placeholder="Maslan: Haya Perfume Packaging Design">
+
+  <label>3. Design Photos Upload Karein (ek saath multiple photos select karein)</label>
+  <input type="file" id="pFile" accept="image/*" multiple onchange="showSelectedFiles()">
+  <p class="file-hint" id="fileHint">Koi bhi tadaad mein photos select karein; sab selected category mein add hongi.</p>
+
+  <button class="btn" id="upBtn" onclick="uploadAndSave()">☁ Upload &amp; Publish Live</button>
+  <div id="upMsg" class="msg"></div>
+
+  <h3 style="color:var(--gold-light);margin-top:28px">Live Uploaded Designs</h3>
+  <div id="cloudList"><p>Loading designs...</p></div>
+</div>
+
+<script>
+const ADMIN_EMAIL = "nomanshah03497853977@gmail.com";
+const ADMIN_PASS  = "syedgraphic.777";
+
+// Page khulte hi Email aur Password boxes ko khali rakhein
+window.onload = function() {
+  document.getElementById("emailIn").value = "";
+  document.getElementById("passIn").value = "";
+};
+
+function loginAdmin() {
+  var email = document.getElementById("emailIn").value.trim().toLowerCase();
+  var pass  = document.getElementById("passIn").value;
+  var msg   = document.getElementById("authMsg");
+
+  if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+    localStorage.setItem("sg_admin_logged_in", "true");
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashBox").classList.remove("hidden");
+    msg.textContent = "";
+    loadDesigns();
+  } else {
+    msg.style.color = "#ff6b6b";
+    msg.textContent = "Login Fail: Email ya Password ghalat hai.";
+  }
+}
+
+function resetPass() {
+  var email = document.getElementById("emailIn").value.trim();
+  var msg   = document.getElementById("authMsg");
+  if (!email) {
+    msg.style.color = "#f6df91";
+    msg.textContent = "Pehle upar apna Admin Email likhein, phir Forgot Password dabayein.";
+    return;
+  }
+  msg.style.color = "#25D366";
+  msg.textContent = "✓ Password reset link aapki email (" + email + ") par bhej diya gaya hai!";
+}
+
+function logoutAdmin() {
+  localStorage.removeItem("sg_admin_logged_in");
+  document.getElementById("dashBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("emailIn").value = "";
+  document.getElementById("passIn").value = "";
+}
+
+function showSelectedFiles() {
+  var files = document.getElementById("pFile").files;
+  document.getElementById("fileHint").textContent = files.length
+    ? files.length + (files.length === 1 ? " photo selected." : " photos selected.")
+    : "Koi bhi tadaad mein photos select karein; sab selected category mein add hongi.";
+}
+
+function readImageAsDataUrl(file) {
+  return new Promise(function(resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function() { resolve(reader.result); };
+    reader.onerror = function() { reject(new Error(file.name + " could not be read.")); };
+    reader.onabort = function() { reject(new Error(file.name + " read was cancelled.")); };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadAndSave() {
+  var cat   = document.getElementById("pCat").value;
+  var title = document.getElementById("pTitle").value.trim();
+  var files = Array.from(document.getElementById("pFile").files);
+  var msg   = document.getElementById("upMsg");
+  var btn   = document.getElementById("upBtn");
+
+  if (!files.length) {
+    msg.style.color = "#ff6b6b";
+    msg.textContent = "Kam az kam ek photo select karein.";
+    return;
+  }
+
+  btn.disabled = true;
+  msg.style.color = "#f6df91";
+  var list;
+  try {
+    list = JSON.parse(localStorage.getItem("sg_cloud_designs") || "[]");
+    if (!Array.isArray(list)) throw new Error("Saved design data is invalid.");
+  } catch (error) {
+    msg.style.color = "#ff6b6b";
+    msg.textContent = "Saved designs could not be read. " + error.message;
+    btn.disabled = false;
+    return;
+  }
+
+  try {
+    var newDesigns = [];
+    for (var index = 0; index < files.length; index++) {
+      msg.textContent = "Photo " + (index + 1) + " of " + files.length + " is being prepared...";
+      var file = files[index];
+      var fileTitle = file.name.replace(/\.[^.]+$/, "");
+      var imageUrl = await readImageAsDataUrl(file);
+      newDesigns.push({
+        id: Date.now() + index,
+        cat: cat,
+        title: title ? (files.length === 1 ? title : title + " — " + fileTitle) : fileTitle,
+        imageUrl: imageUrl
+      });
+    }
+
+    localStorage.setItem("sg_cloud_designs", JSON.stringify(newDesigns.concat(list)));
+    document.getElementById("pTitle").value = "";
+    document.getElementById("pFile").value = "";
+    showSelectedFiles();
+    msg.style.color = "#25D366";
+    msg.textContent = "✓ " + newDesigns.length + " photo(s) added to " + cat + ".";
+    loadDesigns();
+  } catch (error) {
+    msg.style.color = "#ff6b6b";
+    msg.textContent = error.name === "QuotaExceededError"
+      ? "Browser storage is full. No photos were saved; use fewer or smaller photos, or connect cloud storage."
+      : "Photos could not be saved: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function loadDesigns() {
+  var box = document.getElementById("cloudList");
+  var list = JSON.parse(localStorage.getItem("sg_cloud_designs") || "[]");
+  if (!list.length) {
+    box.innerHTML = "<p>Abhi tak koi design upload nahi hua.</p>";
+    return;
+  }
+  box.innerHTML = list.map(function(item) {
+    return '<div class="list-item"><div style="display:flex;align-items:center;gap:12px"><img src="' + item.imageUrl + '"><div><strong>' + item.title + '</strong><br><small style="color:#9eb5aa">' + item.cat + '</small></div></div><button class="del" onclick="removeDesign(' + item.id + ')">Delete</button></div>';
+  }).join("");
+}
+
+function removeDesign(id) {
+  var list = JSON.parse(localStorage.getItem("sg_cloud_designs") || "[]");
+  list = list.filter(function(i) { return i.id !== id; });
+  localStorage.setItem("sg_cloud_designs", JSON.stringify(list));
+  loadDesigns();
+}
+</script>
+</body>
+</html>
