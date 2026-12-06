@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05120b">
+<title>Syed Graphics | Creative Portfolio</title>
+<style>
+:root{--bg:#05120b;--panel:#0b2116;--gold:#d4af37;--gold-light:#f6df91;--text:#f4f7f5;--muted:#9eb5aa;--green:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+img{max-width:100%;height:auto}
+nav{position:sticky;top:0;z-index:100;background:rgba(4,14,9,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.3);padding:13px max(20px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:1.2px;text-decoration:none}
+.nav-wa{background:var(--green);color:#05120b;padding:8px 15px;border-radius:50px;text-decoration:none;font-weight:800;font-size:13px}
+.hero{max-width:1100px;margin:auto;padding:48px 20px 38px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.pill,.badge{display:inline-block;padding:5px 14px;border:1px solid var(--gold);border-radius:50px;color:var(--gold-light);font-size:12px;letter-spacing:.5px;margin-bottom:13px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.12;margin-bottom:14px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-g,.btn-o{display:inline-block;padding:11px 21px;border-radius:50px;font-weight:800;text-decoration:none;cursor:pointer;font-size:14px}
+.btn-g{background:var(--gold);color:#05120b;border:1px solid var(--gold)}
+.btn-o{background:transparent;color:white;border:1px solid var(--gold)}
+.cover-box,.hero-poster{background:linear-gradient(145deg,#102f1f,#06150d);border:2px solid var(--gold);border-radius:19px;padding:13px;box-shadow:0 15px 40px #0009;text-align:center}
+.cover-box{max-width:460px;margin:auto;cursor:pointer}
+.cover-box img{width:auto;max-width:100%;height:auto;max-height:560px;object-fit:contain;display:block;margin:0 auto;border-radius:11px}
+.cover-box span{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;font-weight:800;margin-top:9px}
+.cat-nav{max-width:1100px;margin:0 auto 15px;padding:0 20px;display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.cat-nav a{background:var(--panel);border:1px solid #d4af3755;color:var(--gold-light);padding:7px 14px;border-radius:50px;font-size:12.5px;text-decoration:none;transition:.2s}
+.cat-nav a:hover{background:var(--gold);color:var(--bg)}
+.wrap{max-width:1100px;margin:auto;padding:10px 20px 40px}
+.cat-sec{margin:48px 0;padding-top:8px}
+.hero-poster{max-width:570px;margin:0 auto 24px}
+.hero-poster img{width:auto;max-width:100%;height:auto;max-height:720px;object-fit:contain;display:block;margin:0 auto 12px;border-radius:11px;cursor:zoom-in}
+.hero-poster-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid #d4af3744}
+.hero-poster-bar h2,.section-title{font-size:20px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #d4af3755;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #0007}
+.card img{width:auto;max-width:100%;height:auto;max-height:520px;object-fit:contain;background:#06150d;display:block;margin:0 auto;cursor:zoom-in;padding:7px}
+.acts{padding:10px;display:flex;gap:9px;background:#040e09;border-top:1px solid #d4af3733}
+.bv,.bw{flex:1;text-align:center;padding:8px 10px;border-radius:8px;font-weight:800;font-size:12.5px;text-decoration:none;cursor:pointer}
+.bv{background:#d4af3722;color:var(--gold-light);border:1px solid #d4af3766}
+.bv:hover{background:var(--gold);color:var(--bg)}
+.bw{background:var(--green);color:#05120b}
+.contact{max-width:600px;margin:50px auto 25px;background:#0c2418;border:2px solid var(--gold);border-radius:18px;padding:28px 20px;text-align:center}
+.contact p{color:var(--muted);margin:8px 0 18px}
+footer{border-top:1px solid #d4af374d;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000f;z-index:1000;flex-direction:column;justify-content:center;align-items:center;padding:22px}
+.modal.open{display:flex}
+.modal img{width:min(94vw,1200px);height:min(78vh,900px);object-fit:contain;border:2px solid var(--gold);border-radius:10px}
+.modal-caption{color:var(--gold-light);margin-top:10px;text-align:center}
+.upscale-status{max-width:92vw;min-height:20px;margin-top:7px;color:var(--muted);font-size:12px;text-align:center}
+.upscale-download[hidden]{display:none}
+.upscale-download{margin-top:8px;padding:8px 14px;border-radius:8px;background:var(--gold);color:var(--bg);font-weight:800;text-decoration:none}
+.close{position:absolute;top:10px;right:22px;font-size:38px;color:white;cursor:pointer;background:none;border:0}
+.ai-btn{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#05120b;border:0;padding:12px 18px;border-radius:50px;font-weight:900;cursor:pointer;z-index:900;box-shadow:0 5px 20px #0008}
+.ai-box{display:none;position:fixed;bottom:78px;right:20px;width:min(340px,calc(100vw - 40px));background:#0a1d14;border:2px solid var(--gold);border-radius:16px;overflow:hidden;z-index:950}
+.ai-box.open{display:block}
+.ai-top{background:#133624;padding:10px 14px;display:flex;justify-content:space-between;color:var(--gold);font-weight:800}
+.ai-top button{background:none;border:0;color:white;font-size:20px;cursor:pointer}
+.ai-msg{padding:12px;height:210px;overflow-y:auto;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.bot,.usr{padding:9px 11px;border-radius:10px;max-width:90%}
+.bot{background:#d4af3725;align-self:flex-start}
+.usr{background:var(--gold);color:#05120b;align-self:flex-end;font-weight:700}
+.ai-in{display:flex;border-top:1px solid #d4af3755}
+.ai-in input{min-width:0;flex:1;background:#05120b;border:0;color:white;padding:12px;outline:none}
+.ai-in button{background:var(--gold);border:0;padding:0 15px;font-weight:900;cursor:pointer}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:32px}.btns{justify-content:center}.hero h1{font-size:36px}.cover-box{max-width:520px}}
+@media(max-width:480px){nav{padding:11px 13px}.brand{font-size:16px}.nav-wa{font-size:11px;padding:7px 10px}.wrap{padding-left:13px;padding-right:13px}.cat-nav{padding:0 12px}.card img{max-height:420px}.hero-poster-bar{justify-content:center}.ai-btn{right:13px;bottom:13px}}
+.hero{max-width:1140px;margin:auto;padding:28px 20px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.cover-box{width:100%;max-width:1100px;margin:auto;background:linear-gradient(145deg,#102f1f,#06150d);border:2px solid var(--gold);border-radius:20px;padding:14px;box-shadow:0 20px 55px #000b;text-align:center;cursor:zoom-in}
+.cover-box img{width:100%;height:auto;max-height:none;object-fit:contain;display:block;border-radius:12px}
+.cover-box span{display:block;color:var(--gold);font-size:12px;letter-spacing:1.2px;font-weight:800;margin-top:10px}
+#vModal img#mImg, #viewer img#viewerImg { width: 92vw !important; max-width: 1050px !important; height: auto !important; max-height: 75vh !important; object-fit: contain !important; }
+.admin-nav-btn { background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.08)) !important; color: #f6df91 !important; border: 1.5px solid #d4af37 !important; border-radius: 50px !important; padding: 10px 20px !important; font-size: 13.5px !important; font-weight: 800 !important; text-decoration: none !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; box-shadow: 0 4px 16px rgba(212,175,55,0.25) !important; transition: all 0.25s ease !important; }
+.admin-nav-btn:hover { background: linear-gradient(135deg, #f6df91, #d4af37) !important; color: #05120b !important; transform: translateY(-2px) !important; box-shadow: 0 8px 24px rgba(212,175,55,0.5) !important; }
+
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+    <img src="assets/logo.png" alt="Syed Graphics Logo" style="height:48px;width:48px;object-fit:cover;border-radius:12px;border:1.5px solid #d4af37">
+    <div style="display:flex;flex-direction:column;line-height:1.15">
+      <span style="font-size:19px;font-weight:900;color:#d4af37;letter-spacing:1.5px">SYED GRAPHICS</span>
+      <span style="font-size:9.5px;color:#b8d4c6;letter-spacing:2.5px;font-weight:700">CREATIVE DESIGN STUDIO</span>
+    </div>
+  </a>
+    
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <a href="admin.html" class="admin-nav-btn">🔐 Admin</a>
+    <a class="nav-wa" href="https://wa.me" target="_blank" rel="noopener">💬 WhatsApp: +92 347 7757127</a>
+  </div>
+
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="pill">CREATIVE PORTFOLIO · VISUAL IDENTITY</div>
+    <h1>Ideas Made <em>Beautiful.</em></h1>
+    <p>Syed Graphics mein aap Logos, Brand Identity, Packaging, Business Cards, Social Media Posts, Restaurant Menus aur Islamic Books ke luxury designs banwa sakte hain.</p>
+    <div class="btns">
+      <a href="#intro" class="btn-g">Explore Portfolio ↓</a>
+      <button class="btn-o" type="button" onclick="toggleAI(true)">✦ AI Guide 🔊</button>
+    </div>
+  </div>
+  <div class="cover-box" onclick="openV('assets/img.png','Portfolio Cover')">
+    <img src="assets/img.png" alt="Syed Graphics portfolio cover">
+    <span>ORIGINAL PORTFOLIO COVER · CLICK TO VIEW</span>
+  </div>
+</section>
+
+<div class="cat-nav">
+  <a href="#intro">Contents</a><a href="#brand">Brand Identity</a><a href="#print">Print Designs</a>
+  <a href="#ads">Advertising</a><a href="#packaging">Packaging</a><a href="#social">Social Media</a>
+  <a href="#ibooks">Islamic Books</a><a href="#idesigns">Islamic Designs</a><a href="#cards">Business Cards</a>
+  <a href="#menu">Restaurant Menu</a><a href="#other">Other Designs</a><a href="#more-designs">More Designs</a>
+</div>
+
+<main class="wrap">
+  <section class="cat-sec" id="intro">
+    <div class="hero-poster">
+      <span class="badge">OVERVIEW · HERO BANNER</span>
+      <img src="assets/img(1).png" alt="Portfolio contents" onclick="openV(this.src,'Contents & Overview')">
+      <div class="hero-poster-bar"><h2>Contents &amp; Overview</h2><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+    </div>
+    <div class="grid">
+      <article class="card"><img src="assets/img(2).png" alt="About Syed Graphics" onclick="openV(this.src,'About Syed Graphics')"><div class="acts"><button class="bv" onclick="openV('assets/img(2).png','About')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+      <article class="card"><img src="assets/img(3).png" alt="Logo designs overview" onclick="openV(this.src,'Logo Designs')"><div class="acts"><button class="bv" onclick="openV('assets/img(3).png','Logo Designs')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+    </div>
+  </section>
+
+  <section class="cat-sec" id="brand">
+    <div class="hero-poster"><span class="badge">CATEGORY 01 · BRAND IDENTITY</span><div class="hero-poster-bar"><h2>Brand Identity &amp; Logo Design</h2><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>
+    <div class="grid">
+      <article class="card"><img src="assets/img(5).png" alt="Brand identity design 1" onclick="openV(this.src,'Brand Identity 1')"><div class="acts"><button class="bv" onclick="openV('assets/img(5).png','Brand Identity 1')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+      <article class="card"><img src="assets/img(6).png" alt="Brand identity design 2" onclick="openV(this.src,'Brand Identity 2')"><div class="acts"><button class="bv" onclick="openV('assets/img(6).png','Brand Identity 2')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+      <article class="card"><img src="assets/img(7).png" alt="Brand identity design 3" onclick="openV(this.src,'Brand Identity 3')"><div class="acts"><button class="bv" onclick="openV('assets/img(7).png','Brand Identity 3')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+    </div>
+  </section>
+
+  <!-- Add the remaining portfolio images by changing the image filenames below.
+       Keep all images inside the assets folder. The image display uses contain,
+       so the complete design stays visible without cropping. -->
+  <section class="cat-sec" id="print"><h2 class="section-title">Print Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(8).png" alt="Print design" onclick="openV(this.src,'Print Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(8).png','Print Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="ads"><h2 class="section-title">Advertising Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(9).png" alt="Advertising design" onclick="openV(this.src,'Advertising Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(9).png','Advertising Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="packaging"><h2 class="section-title">Packaging Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(10).png" alt="Packaging design" onclick="openV(this.src,'Packaging Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(10).png','Packaging Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="social"><h2 class="section-title">Social Media Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(11).png" alt="Social media design" onclick="openV(this.src,'Social Media Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(11).png','Social Media Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="ibooks"><h2 class="section-title">Islamic Books</h2><div class="grid">
+    <article class="card"><img src="assets/img(12).png" alt="Islamic book design" onclick="openV(this.src,'Islamic Book Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(12).png','Islamic Book Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="idesigns"><h2 class="section-title">Islamic Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(13).png" alt="Islamic design" onclick="openV(this.src,'Islamic Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(13).png','Islamic Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="cards"><h2 class="section-title">Business Cards</h2><div class="grid">
+    <article class="card"><img src="assets/img(14).png" alt="Business card design" onclick="openV(this.src,'Business Card Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(14).png','Business Card Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="menu"><h2 class="section-title">Restaurant Menus</h2><div class="grid">
+    <article class="card"><img src="assets/img(15).png" alt="Restaurant menu design" onclick="openV(this.src,'Restaurant Menu')"><div class="acts"><button class="bv" onclick="openV('assets/img(15).png','Restaurant Menu')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="other"><h2 class="section-title">Other Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(16).png" alt="Other graphic design" onclick="openV(this.src,'Other Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(16).png','Other Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="contact" id="contact">
+    <span class="badge">LET'S WORK TOGETHER</span>
+    <h2 class="section-title">Have a design project?</h2>
+    <p>Apne project ke liye WhatsApp par rabta karein.</p>
+    <a class="btn-g" href="https://wa.me/923477757127?text=Assalam-o-Alaikum%2C%20I%20need%20a%20design." target="_blank" rel="noopener">💬 Contact on WhatsApp</a>
+  </section>
+</main>
+<section style="max-width:1100px;margin:45px auto 20px;padding:0 20px">
+  <!-- 1. VIP TRUST STATS BAR -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:45px">
+    <div style="background:linear-gradient(145deg,#102f1f,#06150d);border:1px solid #d4af37;border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:30px;font-weight:900;color:#d4af37">10+</div>
+      <div style="font-size:13px;color:#f6df91;font-weight:700;letter-spacing:.5px">YEARS EXPERIENCE</div>
+    </div>
+    <div style="background:linear-gradient(145deg,#102f1f,#06150d);border:1px solid #d4af37;border-radius:16px;padding:20px;text-align:center">
+           <div style="font-size:30px;font-weight:900;color:#d4af37">∞ Unlimited</div>
+
+      <div style="font-size:13px;color:#f6df91;font-weight:700;letter-spacing:.5px">HAPPY CLIENTS</div>
+    </div>
+    <div style="background:linear-gradient(145deg,#102f1f,#06150d);border:1px solid #d4af37;border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:30px;font-weight:900;color:#d4af37">∞ Unlimited</div>
+      <div style="font-size:13px;color:#f6df91;font-weight:700;letter-spacing:.5px">VIP DESIGNS DELIVERED</div>
+    </div>
+    <div style="background:linear-gradient(145deg,#102f1f,#06150d);border:1px solid #d4af37;border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:30px;font-weight:900;color:#d4af37">100%</div>
+      <div style="font-size:13px;color:#f6df91;font-weight:700;letter-spacing:.5px">PRINT-READY HD FILES</div>
+    </div>
+  </div>
+
+  <!-- 2. INTERACTIVE VIP PROJECT BUILDER & QUOTE SENDER -->
+  <div style="background:linear-gradient(145deg,#0f2b1c,#06150d);border:2px solid #d4af37;border-radius:22px;padding:28px 22px;margin-bottom:45px;box-shadow:0 18px 45px #0009">
+    <div style="text-align:center;margin-bottom:20px">
+      <span style="display:inline-block;padding:4px 14px;border:1px solid #d4af37;border-radius:50px;color:#f6df91;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:8px">INSTANT VIP QUOTE</span>
+      <h2 style="color:#d4af37;font-size:24px">Apna Project Customize Karein</h2>
+      <p style="color:#9eb5aa;font-size:14px">Service select karein aur seedha WhatsApp par apna order bhejein</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px">
+      <div>
+        <label style="display:block;color:#f6df91;font-size:12px;font-weight:700;margin-bottom:6px">1. Design Category</label>
+        <select id="qCat" style="width:100%;padding:11px;border-radius:10px;background:#05120b;color:#fff;border:1px solid #d4af37;font-size:13.5px">
+          <option value="Luxury Logo Design">Luxury Logo Design</option>
+          <option value="Complete Brand Identity">Complete Brand Identity</option>
+          <option value="Product Packaging & Label">Product Packaging & Label</option>
+          <option value="Islamic Book Title & Layout">Islamic Book Title & Layout</option>
+          <option value="Restaurant Menu Card">Restaurant Menu Card</option>
+          <option value="VIP Business Cards">VIP Business Cards</option>
+          <option value="Social Media Post Campaign">Social Media Post Campaign</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;color:#f6df91;font-size:12px;font-weight:700;margin-bottom:6px">2. Delivery Speed</label>
+        <select id="qSpeed" style="width:100%;padding:11px;border-radius:10px;background:#05120b;color:#fff;border:1px solid #d4af37;font-size:13.5px">
+          <option value="Standard Delivery (2-3 Days)">Standard Delivery (2-3 Days)</option>
+          <option value="Express Urgent (24 Hours)">Express Urgent (24 Hours)</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;color:#f6df91;font-size:12px;font-weight:700;margin-bottom:6px">3. Brand / Business Name</label>
+        <input id="qName" type="text" placeholder="Apne brand ka naam likhein..." style="width:100%;padding:11px;border-radius:10px;background:#05120b;color:#fff;border:1px solid #d4af37;font-size:13.5px">
+      </div>
+    </div>
+    <div style="text-align:center">
+      <button type="button" onclick="sendCustomQuote()" style="background:linear-gradient(135deg,#25D366,#1ebe57);color:#05120b;border:none;padding:13px 28px;border-radius:50px;font-weight:900;font-size:14.5px;cursor:pointer;box-shadow:0 6px 20px rgba(37,211,102,.35)">💬 Get Free Quote on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- 3. CLIENT REVIEWS -->
+  <div style="text-align:center;margin-bottom:22px">
+    <h2 style="color:#d4af37;font-size:22px">✦ What Our Clients Say</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div style="background:#0b2116;border:1px solid rgba(212,175,55,.4);border-radius:15px;padding:18px">
+      <div style="color:#d4af37;font-size:15px;margin-bottom:6px">★★★★★</div>
+      <p style="font-size:13.5px;color:#e2ece7;margin-bottom:10px">"Syed Graphics ne hamare perfume brand Raya ke liye kamaal ki luxury identity banayi. Print quality aur finishing lajawab thi!"</p>
+      <div style="font-size:12px;color:#f6df91;font-weight:800">— Raya Fragrances</div>
+    </div>
+    <div style="background:#0b2116;border:1px solid rgba(212,175,55,.4);border-radius:15px;padding:18px">
+      <div style="color:#d4af37;font-size:15px;margin-bottom:6px">★★★★★</div>
+      <p style="font-size:13.5px;color:#e2ece7;margin-bottom:10px">"Islamic book title aur inner layout bohat nafees aur waqt par mukammal karke diya. Highly recommended!"</p>
+      <div style="font-size:12px;color:#f6df91;font-weight:800">— Maktaba Al-Noor Publications</div>
+    </div>
+    <div style="background:#0b2116;border:1px solid rgba(212,175,55,.4);border-radius:15px;padding:18px">
+      <div style="color:#d4af37;font-size:15px;margin-bottom:6px">★★★★★</div>
+      <p style="font-size:13.5px;color:#e2ece7;margin-bottom:10px">"Hamare restaurant menu aur social media posts se customers ka response double ho gaya. Zabardast creative work!"</p>
+      <div style="font-size:12px;color:#f6df91;font-weight:800">— Bismillah Catering &amp; Foods</div>
+    </div>
+  </div>
+</section>
+
+<script>
+function sendCustomQuote() {
+  var cat = document.getElementById('qCat').value;
+  var speed = document.getElementById('qSpeed').value;
+  var brand = document.getElementById('qName').value.trim() || 'Not specified';
+  var text = "Assalam-o-Alaikum Syed Graphics! Mujhe VIP Design Quote chahiye: Service: " + cat + " | Delivery: " + speed + " | Brand: " + brand;
+  var whatsappUrl = "https://wa.me/923477757127?text=" + encodeURIComponent(text);
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+}
+</script>
+
+
+<footer>© <span id="year"></span> Syed Graphics. All Rights Reserved.</footer>
+
+<div class="modal" id="viewer" role="dialog" aria-modal="true" aria-label="Image preview" onclick="if(event.target===this)closeV()">
+  <button class="close" onclick="closeV()" aria-label="Close">&times;</button>
+  <img id="viewerImg" src="" alt="Full size portfolio design">
+  <div class="modal-caption" id="viewerCaption"></div>
+  <div class="upscale-status" id="upscaleStatus" role="status" aria-live="polite"></div>
+  <a class="upscale-download" id="upscaleDownload" hidden>Download AI 4× image</a>
+</div>
+
+<button class="ai-btn" onclick="toggleAI()">✦ AI Guide</button>
+<div class="ai-box" id="aiBox">
+  <div class="ai-top"><span>✦ Syed Graphics AI Guide</span><button onclick="toggleAI(false)" aria-label="Close AI guide">×</button></div>
+  <div class="ai-msg" id="aiMsg"><div class="bot">Assalam-o-Alaikum! Welcome to Syed Graphics. Ask me about logo design, branding, packaging, social media posts, or how to contact us.</div></div>
+  <form class="ai-in" onsubmit="sendAI(event)">
+    <input id="aiInput" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Your question">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+let tfjsPromise=null;
+let esrganPromise=null;
+let upscaleRequestId=0;
+let enhancedImageUrl='';
+function releaseEnhancedImage(){
+  if(enhancedImageUrl){URL.revokeObjectURL(enhancedImageUrl);enhancedImageUrl='';}
+}
+function loadTensorFlow(){
+  if(window.tf)return Promise.resolve(window.tf);
+  if(!tfjsPromise){
+    tfjsPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
+      script.onload=()=>window.tf?resolve(window.tf):reject(new Error('TensorFlow.js did not initialize.'));
+      script.onerror=()=>reject(new Error('Could not download TensorFlow.js.'));
+      document.head.appendChild(script);
+    }).catch(error=>{tfjsPromise=null;throw error;});
+  }
+  return tfjsPromise;
+}
+function loadEsrgan(tf){
+  if(!esrganPromise){
+    esrganPromise=tf.loadGraphModel('https://tfhub.dev/captain-pool/esrgan-tf2/1',{fromTFHub:true})
+      .catch(error=>{esrganPromise=null;throw error;});
+  }
+  return esrganPromise;
+}
+async function enhanceViewerImage(requestId){
+  const status=document.getElementById('upscaleStatus');
+  status.textContent='Loading AI upscaler. First use downloads the model; the image stays on this device.';
+  let tf=null;
+  let inputTensor=null;
+  let outputs=null;
+  let pixelValues=null;
+  try{
+    tf=await loadTensorFlow();
+    const model=await loadEsrgan(tf);
+    const image=document.getElementById('viewerImg');
+    await image.decode();
+    if(requestId!==upscaleRequestId)return;
+    const inputSide=1024;
+    const scale=inputSide/Math.max(image.naturalWidth,image.naturalHeight);
+    const inputCanvas=document.createElement('canvas');
+    inputCanvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+    inputCanvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+    const inputContext=inputCanvas.getContext('2d');
+    if(!inputContext)throw new Error('Could not prepare the image for enhancement.');
+    inputContext.imageSmoothingEnabled=true;
+    inputContext.imageSmoothingQuality='high';
+    inputContext.drawImage(image,0,0,inputCanvas.width,inputCanvas.height);
+    inputTensor=tf.tidy(()=>tf.browser.fromPixels(inputCanvas).toFloat().div(255).expandDims(0));
+    status.textContent='Enhancing image with AI…';
+    outputs=await model.executeAsync(inputTensor);
+    inputTensor.dispose();
+    inputTensor=null;
+    if(requestId!==upscaleRequestId)return;
+    const outputTensor=Array.isArray(outputs)?outputs[0]:
+      outputs instanceof tf.Tensor?outputs:outputs[Object.keys(outputs)[0]];
+    if(!outputTensor||outputTensor.rank<3)throw new Error('The AI model returned an unsupported image.');
+    const pixels=outputTensor.rank===4?outputTensor.squeeze([0]):outputTensor;
+    const outputCanvas=document.createElement('canvas');
+    outputCanvas.width=pixels.shape[1];
+    outputCanvas.height=pixels.shape[0];
+    pixelValues=tf.tidy(()=>pixels.clipByValue(0,1));
+    await tf.browser.toPixels(pixelValues,outputCanvas);
+    pixelValues.dispose();
+    pixelValues=null;
+    const blob=await new Promise((resolve,reject)=>{
+      outputCanvas.toBlob(result=>result?resolve(result):reject(new Error('Could not create the enhanced image.')),'image/png');
+    });
+    if(requestId!==upscaleRequestId)return;
+    releaseEnhancedImage();
+    enhancedImageUrl=URL.createObjectURL(blob);
+    document.getElementById('viewerImg').src=enhancedImageUrl;
+    const download=document.getElementById('upscaleDownload');
+    download.href=enhancedImageUrl;
+    download.download='portfolio-design-ai-4x.png';
+    download.hidden=false;
+    status.textContent=`AI 4× image ready (${outputCanvas.width} × ${outputCanvas.height}). Fine text or logos may differ from the original.`;
+  }catch(error){
+    if(requestId===upscaleRequestId){
+      console.error('AI image upscaling failed.',error);
+      status.textContent='AI upscaling is unavailable right now. The original image is shown.';
+    }
+  }finally{
+    if(inputTensor)inputTensor.dispose();
+    if(pixelValues)pixelValues.dispose();
+    if(tf&&outputs)tf.dispose(outputs);
+  }
+}
+function openV(src,title){
+  const requestId=++upscaleRequestId;
+  releaseEnhancedImage();
+  const modal=document.getElementById('viewer');
+  document.getElementById('viewerImg').src=src;
+  document.getElementById('viewerCaption').textContent=title||'Portfolio Design';
+  document.getElementById('upscaleStatus').textContent='';
+  document.getElementById('upscaleDownload').hidden=true;
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  enhanceViewerImage(requestId);
+}
+function closeV(){
+  upscaleRequestId++;
+  releaseEnhancedImage();
+  document.getElementById('viewer').classList.remove('open');
+  document.getElementById('viewerImg').src='';
+  document.getElementById('upscaleStatus').textContent='';
+  document.getElementById('upscaleDownload').hidden=true;
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeV();toggleAI(false)}});
+function toggleAI(force){
+  const box=document.getElementById('aiBox');
+  const show=typeof force==='boolean'?force:!box.classList.contains('open');
+  box.classList.toggle('open',show);
+  if(show)document.getElementById('aiInput').focus();
+}
+function sendAI(e){
+  e.preventDefault();
+  const input=document.getElementById('aiInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  addMessage(msg,'usr');input.value='';
+  const q=msg.toLowerCase();
+  let answer='Thanks for contacting Syed Graphics! For prices, custom orders, and project details, please message us on WhatsApp: +92 347 7757127.';
+  let urduAnswer='قیمت، کسٹم آرڈر اور پراجیکٹ کی تفصیلات کے لیے براہِ کرم واٹس ایپ پر رابطہ کریں: +92 347 7757127۔';
+  if(q.includes('logo')||q.includes('brand')){
+    answer='We create logo designs and brand identity for businesses. Share your business name and design requirements on WhatsApp.';
+    urduAnswer='ہم کاروباروں کے لیے لوگو اور برانڈ آئیڈینٹیٹی ڈیزائن کرتے ہیں۔ اپنے کاروبار کا نام اور ڈیزائن کی تفصیل واٹس ایپ پر بھیجیں۔';
+  }else if(q.includes('pack')){
+    answer='We can help with packaging design. Send your product details and preferred style on WhatsApp.';
+    urduAnswer='ہم پیکیجنگ ڈیزائن میں آپ کی مدد کر سکتے ہیں۔ اپنی پروڈکٹ کی تفصیل اور پسندیدہ انداز واٹس ایپ پر بھیجیں۔';
+  }else if(q.includes('social')||q.includes('post')){
+    answer='We create social media posts and promotional graphics. Contact us on WhatsApp with your platform and design needs.';
+    urduAnswer='ہم سوشل میڈیا پوسٹس اور تشہیری ڈیزائن بناتے ہیں۔ اپنے پلیٹ فارم اور ڈیزائن کی ضرورت کے ساتھ واٹس ایپ پر رابطہ کریں۔';
+  }else if(q.includes('book')||q.includes('islamic')){
+    answer='We also showcase Islamic book and Islamic-themed graphic designs. Message us to discuss your project.';
+    urduAnswer='ہم اسلامی کتابوں اور اسلامی تھیم والے گرافک ڈیزائن بھی بناتے ہیں۔ اپنے پراجیکٹ پر بات کرنے کے لیے ہمیں پیغام بھیجیں۔';
+  }else if(q.includes('contact')||q.includes('whatsapp')||q.includes('number')){
+    answer='You can contact Syed Graphics on WhatsApp at +92 347 7757127.';
+    urduAnswer='آپ سَیّد گرافکس سے واٹس ایپ پر +92 347 7757127 پر رابطہ کر سکتے ہیں۔';
+  }
+  addMessage(answer,'bot');
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const englishUtterance=new SpeechSynthesisUtterance(answer);
+    englishUtterance.lang='en-US';
+    const urduUtterance=new SpeechSynthesisUtterance(urduAnswer);
+    urduUtterance.lang='ur-PK';
+    const voices=window.speechSynthesis.getVoices();
+    urduUtterance.voice=voices.find(voice=>voice.lang.toLowerCase()==='ur-pk')
+      ||voices.find(voice=>voice.lang.toLowerCase().startsWith('ur'))
+      ||null;
+    englishUtterance.onend=()=>window.speechSynthesis.speak(urduUtterance);
+    window.speechSynthesis.speak(englishUtterance);
+  }
+}
+function addMessage(text,kind){
+  const box=document.getElementById('aiMsg');
+  const div=document.createElement('div');div.className=kind;div.textContent=text;
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+<style>
+/* 1. Card Image Poori Chaudai (Full Width) Mein */
+.card img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+/* 2. Modal ko Scrollable aur VIP Banayein taake Neeche Wala Page Chupe Nahi */
+#vModal, #viewer {
+  overflow-y: auto !important;
+  justify-content: flex-start !important;
+  padding: 35px 15px 50px !important;
+}
+#vModal img#mImg, #viewer img#viewerImg {
+  max-height: 56vh !important;
+  width: auto !important;
+  max-width: 92vw !important;
+  margin-top: 10px;
+}
+
+/* "AI enhancement failed" wala extra text chupayein */
+#mCap + p, #viewerCaption + p, .modal small, .modal-sub {
+  display: none !important;
+}
+
+/* 3. Neeche Khulne Wala Related Designs Page (VIP Grid) */
+.sim-box {
+  width: 100%;
+  max-width: 1050px;
+  margin: 18px auto 0;
+  text-align: center;
+}
+.sim-btn {
+  background: linear-gradient(135deg, #e5c158, #c59b27);
+  color: #05120b;
+  border: 2px solid #fff3c4;
+  padding: 12px 26px;
+  border-radius: 50px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(212,175,55,.45);
+  transition: .25s;
+}
+.sim-btn:hover { transform: scale(1.04); }
+
+.sim-page {
+  display: none;
+  margin-top: 20px;
+  background: #071910;
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+  animation: fadeIn .3s ease;
+}
+.sim-page.open { display: block; }
+.sim-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d4af3744;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.sim-page-head h3 { color: #d4af37; font-size: 18px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+(function(){
+  const origOpenV = window.openV;
+  window.openV = function(src, cap) {
+    if (typeof origOpenV === "function") origOpenV(src, cap);
+
+    const modal = document.getElementById("vModal") || document.getElementById("viewer");
+    if (!modal) return;
+
+    let simBox = document.getElementById("simDesignBox");
+    if (!simBox) {
+      simBox = document.createElement("div");
+      simBox.id = "simDesignBox";
+      simBox.className = "sim-box";
+      modal.appendChild(simBox);
+    }
+    simBox.replaceChildren();
+
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.className = "sim-btn";
+    openButton.textContent = "✦ Open Designs Page";
+    openButton.addEventListener("click", openSimPage);
+
+    const page = document.createElement("div");
+    page.className = "sim-page";
+    page.id = "simPage";
+    const pageTitle = document.createElement("h3");
+    pageTitle.textContent = `✦ ${cap || "Portfolio"} — Designs Page`;
+    const emptyMessage = document.createElement("p");
+    emptyMessage.textContent = "Individual designs will appear here when they are uploaded.";
+    page.append(pageTitle, emptyMessage);
+    simBox.append(openButton, page);
+  };
+})();
+
+function openSimPage() {
+  const page = document.getElementById("simPage");
+  if (!page) return;
+  page.classList.add("open");
+  page.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+<style>
+/* Wide category banners stay smaller than the main portfolio cover. */
+.cat-sec .grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)) !important;
+  gap: 24px !important;
+}
+.cat-sec:not(#intro) .hero-poster {
+  max-width: 960px !important;
+  margin: 0 auto 28px !important;
+}
+.cat-sec:not(#intro) .hero-poster > img {
+  width: 100% !important;
+  height: clamp(260px, 38vw, 440px) !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  background: #06150d;
+}
+@media(max-width:600px) {
+  .cat-sec:not(#intro) .hero-poster > img { height: 280px !important; }
+  .sim-card img { height: 260px !important; }
+}
+</style>
+
+<script>
+(function(){
+  const WA = "https://wa.me/923477757127";
+
+  // Purana mix "More Portfolio Designs" section agar maujood ho to hata dein
+  document.querySelectorAll("section, div").forEach(el => {
+    const h = el.querySelector("h2, h3");
+    if (h && h.textContent.trim() === "More Portfolio Designs") el.remove();
+  });
+
+  // Har Category ka Main Hero Banner + Uske Andar Button Dabane Par Khulne Wale Designs
+  const heroCategories = [
+    {
+      id: "brand",
+      title: "Brand Identity",
+      badge: "CATEGORY 01 · HERO BANNER",
+      banner: "assets/img(4).png",
+      insideDesigns: ["assets/img(5).png", "assets/img(6).png", "assets/img(7).png", "assets/img(8).png", "assets/img(9).png", "assets/img(10).png", "assets/img(11).png"]
+    },
+    {
+      id: "print",
+      title: "Print Designs",
+      badge: "CATEGORY 02 · HERO BANNER",
+      banner: "assets/img(12).png",
+      insideDesigns: ["assets/img(13).png"]
+    },
+    {
+      id: "ads",
+      title: "Advertising & Marketing",
+      badge: "CATEGORY 03 · HERO BANNER",
+      banner: "assets/img(14).png",
+      insideDesigns: ["assets/img(15).png", "assets/img(16).png", "assets/img(17).png"]
+    },
+    {
+      id: "packaging",
+      title: "Packaging Design",
+      badge: "CATEGORY 04 · HERO BANNER",
+      banner: "assets/img(18).png",
+      insideDesigns: ["assets/img(19).png", "assets/img(20).png"]
+    },
+    {
+      id: "social",
+      title: "Social Media Designs",
+      badge: "CATEGORY 05 · HERO BANNER",
+      banner: "assets/img(21).png",
+      insideDesigns: ["assets/img(22).png", "assets/img(23).png"]
+    },
+    {
+      id: "ibooks",
+      title: "Islamic Books",
+      badge: "CATEGORY 06 · HERO BANNER",
+      banner: "assets/img(24).png",
+      insideDesigns: ["assets/img(25).png", "assets/img(26).png"]
+    },
+    {
+      id: "idesigns",
+      title: "Islamic Designs",
+      badge: "CATEGORY 07 · HERO BANNER",
+      banner: "assets/img(27).png",
+      insideDesigns: ["assets/img(28).png", "assets/img(29).png", "assets/img(30).png"]
+    },
+    {
+      id: "cards",
+      title: "Business Cards",
+      badge: "CATEGORY 08 · HERO BANNER",
+      banner: "assets/img(31).png",
+      insideDesigns: ["assets/img(32).png"]
+    },
+    {
+      id: "menu",
+      title: "Restaurant Menu",
+      badge: "CATEGORY 09 · HERO BANNER",
+      banner: "assets/img(33).png",
+      insideDesigns: ["assets/img(34).png", "assets/img(35).png"]
+    },
+    {
+      id: "other",
+      title: "Other Designs",
+      badge: "CATEGORY 10 · HERO BANNER",
+      banner: "assets/img(36).png",
+      insideDesigns: ["assets/img(37).png", "assets/img(38).png", "assets/img(39).png", "assets/img(40).png", "assets/img(41).png"]
+    }
+  ];
+
+  const mainWrap = document.querySelector("main.wrap") || document.querySelector(".wrap");
+  if (!mainWrap) return;
+
+  // Bahar sirf VIP Hero Banners lagayein (neeche wala grid hataya gaya taake sab designs andar button ke peeche hon)
+  heroCategories.forEach(cat => {
+    let sec = document.getElementById(cat.id);
+    if (!sec) {
+      sec = document.createElement("section");
+      sec.className = "cat-sec";
+      sec.id = cat.id;
+      mainWrap.appendChild(sec);
+    }
+
+    sec.innerHTML = `
+      <div class="hero-poster">
+        <span class="badge">${cat.badge}</span>
+        <img src="${cat.banner}" alt="${cat.title}" onclick="openCategoryBanner('${cat.id}')">
+        <div class="hero-poster-bar">
+          <h2>✦ ${cat.title}</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="bv" type="button" onclick="openCategoryBanner('${cat.id}')">👁 Open Designs (${cat.insideDesigns.length})</button>
+            <a class="bw" href="${WA}" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Hero Banner par click karne se poora banner aur neeche button + uske andar ke designs khulenge
+  window.openCategoryBanner = function(catId) {
+    const cat = heroCategories.find(c => c.id === catId);
+    if (!cat) return;
+
+    if (typeof window.openV === "function") {
+      window.openV(cat.banner, cat.title);
+    }
+
+    const modal = document.getElementById("vModal") || document.getElementById("viewer");
+    if (!modal) return;
+
+    // Extra error text hide karein
+    modal.querySelectorAll("div, p, span").forEach(el => {
+      if (el.textContent && el.textContent.includes("AI enhancement failed")) {
+        el.style.display = "none";
+      }
+    });
+
+    // Admin Panel se is category mein add kiye gaye naye designs bhi shamil karein
+    const savedProjects = JSON.parse(localStorage.getItem('sg_projects') || '[]');
+    let allInside = [...cat.insideDesigns];
+    savedProjects.forEach(p => {
+      if (p.cat === cat.title && p.images) {
+        allInside = allInside.concat(p.images);
+      }
+    });
+
+    let simBox = document.getElementById("simDesignBox");
+    if (!simBox) {
+      simBox = document.createElement("div");
+      simBox.id = "simDesignBox";
+      simBox.className = "sim-box";
+      modal.appendChild(simBox);
+    }
+
+    const contentHTML = allInside.length
+      ? `<div class="sim-cards">${allInside.map((u, idx) => `
+          <div class="sim-card">
+            <img src="${u}" alt="${cat.title} #${idx+1}" onclick="switchTopImg('${u}', '${cat.title} — Design #${idx+1}')">
+            <div class="sim-card-bar">
+              <button type="button" class="bv" onclick="switchTopImg('${u}', '${cat.title} — Design #${idx+1}')">👁 View Top</button>
+              <a class="bw" href="${WA}" target="_blank" rel="noopener">💬 Order</a>
+            </div>
+          </div>`).join("")}</div>`
+      : `<div style="padding:32px 20px;text-align:center;color:#9eb5aa;border:1px dashed #d4af3766;border-radius:12px">
+          <div style="font-size:28px;margin-bottom:8px">✦</div>
+          <strong style="color:#f6df91;display:block;font-size:15px;margin-bottom:5px">${cat.title} — Designs Gallery</strong>
+          <span>Is category ke alag-alag designs jald yahan upload kiye jayenge.</span>
+        </div>`;
+
+    simBox.innerHTML = `
+      <button type="button" class="sim-btn" onclick="openSimPage()">
+        ✦ View All ${cat.title} Designs (${allInside.length}) ↓
+      </button>
+      <div class="sim-page" id="simPage">
+        <div class="sim-page-head">
+          <h3>✦ ${cat.title} — All Designs &amp; Pages</h3>
+          <span style="color:#9eb5aa;font-size:12px">Click any design to preview above</span>
+        </div>
+        ${contentHTML}
+      </div>
+    `;
+  };
+})();
+
+function openSimPage() {
+  const page = document.getElementById("simPage");
+  if (!page) return;
+  page.classList.toggle("open");
+  if (page.classList.contains("open")) {
+    page.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function switchTopImg(newSrc, newCap) {
+  const mImg = document.getElementById("mImg") || document.getElementById("viewerImg");
+  const mCap = document.getElementById("mCap") || document.getElementById("viewerCaption");
+  const modal = document.getElementById("vModal") || document.getElementById("viewer");
+  if (mImg) mImg.src = newSrc;
+  if (mCap) mCap.textContent = newCap;
+  if (modal) modal.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+<style>
+.hero-poster-bar .bv, .acts .bv {
+  background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.06)) !important;
+  color: #f6df91 !important;
+  border: 1.5px solid #d4af37 !important;
+  border-radius: 50px !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-shadow: 0 4px 15px rgba(212,175,55,0.18) !important;
+  transition: all 0.25s ease !important;
+}
+.hero-poster-bar .bv:hover, .acts .bv:hover {
+  background: linear-gradient(135deg, #f6df91, #d4af37) !important;
+  color: #05120b !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(212,175,55,0.45) !important;
+}
+.hero-poster-bar .bw, .acts .bw {
+  background: linear-gradient(135deg, #25D366, #128C7E) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #4ef58c !important;
+  border-radius: 50px !important;
+  padding: 10px 22px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3) !important;
+  transition: all 0.25s ease !important;
+}
+.hero-poster-bar .bw:hover, .acts .bw:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 7px 24px rgba(37,211,102,0.55) !important;
+  filter: brightness(1.08) !important;
+}
+</style>
+<style>
+.ai-btn {
+  background: linear-gradient(135deg, #f6df91 0%, #d4af37 55%, #aa8218 100%) !important;
+  color: #05120b !important;
+  border: 2px solid #fff5cc !important;
+  border-radius: 50px !important;
+  padding: 13px 24px !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 8px 28px rgba(212, 175, 55, 0.5), inset 0 1px 2px rgba(255,255,255,0.6) !important;
+  transition: all 0.28s ease !important;
+}
+.ai-btn:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.75) !important;
+}
+.btn-g {
+  background: linear-gradient(135deg, #f6df91, #d4af37) !important;
+  color: #05120b !important;
+  border: 1.5px solid #fff3c4 !important;
+  border-radius: 50px !important;
+  padding: 12px 26px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.35) !important;
+  transition: all 0.25s ease !important;
+}
+.btn-g:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.55) !important;
+}
+.btn-o {
+  background: rgba(212, 175, 55, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+  color: #f6df91 !important;
+  border: 1.5px solid #d4af37 !important;
+  border-radius: 50px !important;
+  padding: 12px 24px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  transition: all 0.25s ease !important;
+}
+.btn-o:hover {
+  background: linear-gradient(135deg, #f6df91, #d4af37) !important;
+  color: #05120b !important;
+  transform: translateY(-2px) !important;
+}
+.nav-wa, a[href*="wa.me"] {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #69ff9c !important;
+  border-radius: 50px !important;
+  padding: 10px 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  box-shadow: 0 5px 18px rgba(37, 211, 102, 0.35) !important;
+  transition: all 0.25s ease !important;
+  text-decoration: none !important;
+}
+.nav-wa:hover, a[href*="wa.me"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6) !important;
+  filter: brightness(1.08) !important;
+}
+</style>
+<style>
+button[onclick="sendCustomQuote()"] {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #69ff9c !important;
+  border-radius: 50px !important;
+  padding: 13px 28px !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 5px 18px rgba(37, 211, 102, 0.35) !important;
+  transition: all 0.25s ease !important;
+  cursor: pointer !important;
+}
+button[onclick="sendCustomQuote()"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6) !important;
+  filter: brightness(1.08) !important;
+}
+</style>
+<style>
+#vModal img#mImg, #viewer img#viewerImg, .modal > img {
+  width: 94vw !important;
+  max-width: 1120px !important;
+  height: auto !important;
+  max-height: 82vh !important;
+  object-fit: contain !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.95) !important;
+}
+</style>
+
+<script>
+(function(){
+  const fixTopSize = () => {
+    const img = document.getElementById("mImg") || document.getElementById("viewerImg") || document.querySelector(".modal img");
+    if (img) {
+      img.style.width = "94vw";
+      img.style.maxWidth = "1120px";
+      img.style.height = "auto";
+      img.style.maxHeight = "82vh";
+      img.style.objectFit = "contain";
+    }
+  };
+  setInterval(fixTopSize, 200);
+})();
+</script>
+<section id="clientReviewsSec" style="max-width:1100px;margin:40px auto;padding:28px;background:linear-gradient(145deg,#102f1f,#06150d);border:2px solid #d4af37;border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.6)">
+  <div style="text-align:center;margin-bottom:24px">
+    <span style="display:inline-block;background:rgba(212,175,55,.15);color:#f6df91;border:1px solid #d4af37;padding:5px 14px;border-radius:50px;font-size:11.5px;font-weight:800;letter-spacing:1.2px">✦ VERIFIED CLIENT FEEDBACK</span>
+    <h2 style="color:#d4af37;font-size:26px;margin:10px 0 6px">What Our Clients Say About Syed Graphics</h2>
+    <p style="color:#9eb5aa;font-size:14px">Design banwane ke baad apna qeemti feedback aur 5-star rating yahan share karein</p>
+  </div>
+
+  <!-- Review Likhne Wala Form -->
+  <div style="background:#05120b;border:1px solid #d4af3766;border-radius:16px;padding:20px;margin-bottom:24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px">
+      <input type="text" id="revName" placeholder="Aapka Naam (e.g. Bilal Ahmed)" style="padding:11px;border-radius:10px;background:#0b2116;color:#fff;border:1px solid #d4af37;font-size:13.5px">
+      <input type="text" id="revWork" placeholder="Kaun sa Design Banwaya? (e.g. Logo & Box)" style="padding:11px;border-radius:10px;background:#0b2116;color:#fff;border:1px solid #d4af37;font-size:13.5px">
+      <select id="revStars" style="padding:11px;border-radius:10px;background:#0b2116;color:#f6df91;border:1px solid #d4af37;font-size:13.5px;font-weight:700">
+        <option value="5">⭐⭐⭐⭐⭐ (5/5 - Outstanding)</option>
+        <option value="4">⭐⭐⭐⭐ (4/5 - Very Good)</option>
+        <option value="3">⭐⭐⭐ (3/5 - Good)</option>
+      </select>
+    </div>
+    <textarea id="revText" rows="2" placeholder="Apna experience yahan likhein..." style="width:100%;padding:11px;border-radius:10px;background:#0b2116;color:#fff;border:1px solid #d4af37;font-size:13.5px;margin-bottom:12px"></textarea>
+    <button type="button" onclick="postClientReview()" style="background:linear-gradient(135deg,#f6df91,#d4af37);color:#05120b;border:none;padding:11px 24px;border-radius:50px;font-weight:900;font-size:13.5px;cursor:pointer">✦ Post My Review</button>
+    <span id="revStatus" style="margin-left:12px;font-size:13px;font-weight:700;color:#25D366"></span>
+  </div>
+
+  <!-- Live Reviews List -->
+  <div id="reviewsWall" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px"></div>
+</section>
+
+<script>
+(function(){
+  const defaultReviews = [
+    { id: "default-haya", name: "Haya Luxury Brand", work: "Complete Brand Identity & Packaging", stars: 5, text: "Syed Graphics ne hamare brand ka logo, bags aur boxes bilkul international standard ke tayyar kiye. Highly recommended!" },
+    { id: "default-bismillah", name: "Bismillah Catering", work: "Menu & Event Banners", stars: 5, text: "Fast delivery aur bohot hi zabardast royal color combination. Har client ne design ki tareef ki." },
+    { id: "default-al-noor", name: "Al-Noor Publications", work: "Islamic Book Cover Design", stars: 5, text: "Har lafz aur calligraphy bohot hi nafis aur clear print hui. Best graphic designer in Narowal!" }
+  ];
+
+  window.renderReviewsWall = function() {
+    const saved = JSON.parse(localStorage.getItem("sg_client_reviews") || "[]");
+    const deletedDefaults = new Set(JSON.parse(localStorage.getItem("sg_deleted_default_reviews") || "[]"));
+    const isAdmin = localStorage.getItem("sg_admin_logged_in") === "true";
+    const all = [
+      ...saved.map((review, index) => ({ ...review, source: "saved", key: index })),
+      ...defaultReviews
+        .filter(review => !deletedDefaults.has(review.id))
+        .map(review => ({ ...review, source: "default", key: review.id }))
+    ];
+    const wall = document.getElementById("reviewsWall");
+    if (!wall) return;
+    wall.replaceChildren();
+    all.forEach(review => {
+      const card = document.createElement("div");
+      card.style.cssText = "position:relative;background:#05120b;border:1px solid #d4af3755;border-radius:14px;padding:" + (isAdmin ? "52px" : "16px") + " 16px 16px";
+
+      if (isAdmin) {
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "🗑 Delete";
+        deleteButton.setAttribute("aria-label", "Delete review by " + review.name);
+        deleteButton.style.cssText = "position:absolute;top:11px;right:11px;background:linear-gradient(135deg,#e74c3c,#b82424);color:#fff;border:1px solid #d4af37;border-radius:50px;padding:7px 13px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 3px 12px #0008";
+        deleteButton.addEventListener("click", () => window.deleteClientReview(review.source, review.key, review.name));
+        card.appendChild(deleteButton);
+      }
+
+      const header = document.createElement("div");
+      header.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px";
+      const name = document.createElement("strong");
+      name.style.cssText = "color:#f6df91;font-size:14.5px";
+      name.textContent = review.name;
+      const stars = document.createElement("span");
+      stars.style.fontSize = "13px";
+      stars.textContent = "⭐".repeat(Number(review.stars) || 5);
+      header.append(name, stars);
+
+      const work = document.createElement("div");
+      work.style.cssText = "font-size:11.5px;color:#25D366;font-weight:700;margin-bottom:8px";
+      work.textContent = "✔ Verified Order: " + review.work;
+      const text = document.createElement("p");
+      text.style.cssText = "color:#d8e3dd;font-size:13px;line-height:1.5;margin:0";
+      text.textContent = '"' + review.text + '"';
+      card.append(header, work, text);
+      wall.appendChild(card);
+    });
+  };
+
+  window.deleteClientReview = function(source, key, name) {
+    if (localStorage.getItem("sg_admin_logged_in") !== "true") return;
+    if (!window.confirm("Delete the review from " + name + "?")) return;
+
+    if (source === "saved") {
+      const saved = JSON.parse(localStorage.getItem("sg_client_reviews") || "[]");
+      const index = Number(key);
+      if (!Number.isInteger(index) || index < 0 || index >= saved.length) return;
+      saved.splice(index, 1);
+      localStorage.setItem("sg_client_reviews", JSON.stringify(saved));
+    } else if (source === "default") {
+      const deletedDefaults = JSON.parse(localStorage.getItem("sg_deleted_default_reviews") || "[]");
+      if (!deletedDefaults.includes(key)) deletedDefaults.push(key);
+      localStorage.setItem("sg_deleted_default_reviews", JSON.stringify(deletedDefaults));
+    } else {
+      return;
+    }
+
+    renderReviewsWall();
+  };
+
+  window.postClientReview = function() {
+    const name = document.getElementById("revName").value.trim();
+    const work = document.getElementById("revWork").value.trim() || "Custom Graphic Design";
+    const stars = document.getElementById("revStars").value;
+    const text = document.getElementById("revText").value.trim();
+    const st = document.getElementById("revStatus");
+
+    if (!name || !text) {
+      st.style.color = "#ff6b6b";
+      st.textContent = "Apna naam aur review likhein!";
+      return;
+    }
+
+    const saved = JSON.parse(localStorage.getItem("sg_client_reviews") || "[]");
+    saved.unshift({ name, work, stars, text });
+    localStorage.setItem("sg_client_reviews", JSON.stringify(saved));
+
+    document.getElementById("revName").value = "";
+    document.getElementById("revWork").value = "";
+    document.getElementById("revText").value = "";
+    st.style.color = "#25D366";
+    st.textContent = "✓ Shukriya! Aapka review live post ho gaya hai.";
+    renderReviewsWall();
+  };
+
+  renderReviewsWall();
+  window.addEventListener("storage", event => {
+    if (event.key === "sg_admin_logged_in") renderReviewsWall();
+  });
+})();
+</script>
+
+</body>
+</html>
