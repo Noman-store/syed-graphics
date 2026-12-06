@@ -1102,5 +1102,112 @@ button[onclick="sendCustomQuote()"]:hover {
 })();
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { collection, getFirestore, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  projectId: "syed-graphics",
+  apiKey: "AIzaSyB9QTgfqmovBRcL8dh_pTnNE6K7YMS_Zx8",
+  authDomain: "syed-graphics.firebaseapp.com",
+  storageBucket: "syed-graphics.firebasestorage.app",
+  messagingSenderId: "397717656809",
+  appId: "1:397717656809:web:a0799ccb3dc58b45e4cc78"
+};
+
+const db = getFirestore(initializeApp(firebaseConfig));
+const categorySectionIds = {
+  "Brand Identity": "brand",
+  "Print Designs": "print",
+  "Advertising & Marketing": "ads",
+  "Packaging Design": "packaging",
+  "Social Media Designs": "social",
+  "Islamic Books": "ibooks",
+  "Islamic Designs": "idesigns",
+  "Business Cards": "cards",
+  "Restaurant Menu": "menu",
+  "Other Designs": "other"
+};
+const uploadedGrids = new Map();
+const main = document.querySelector("main.wrap");
+const status = document.createElement("p");
+status.setAttribute("role", "status");
+status.style.cssText = "display:none;color:#9eb5aa;text-align:center;margin:12px 0";
+
+function getUploadedGrid(category) {
+  const sectionId = categorySectionIds[category];
+  let section = sectionId ? document.getElementById(sectionId) : null;
+
+  if (!section) {
+    section = document.createElement("section");
+    section.className = "cat-sec";
+    const heading = document.createElement("h2");
+    heading.className = "section-title";
+    heading.textContent = category;
+    section.appendChild(heading);
+    const contact = document.getElementById("contact");
+    main.insertBefore(section, contact ? contact.closest(".cat-sec") || contact : null);
+  }
+
+  let grid = uploadedGrids.get(category);
+  if (!grid) {
+    grid = document.createElement("div");
+    grid.className = "grid";
+    grid.dataset.firestoreCategory = category;
+    section.appendChild(grid);
+    uploadedGrids.set(category, grid);
+  }
+  return grid;
+}
+
+function renderUploadedDesigns(snapshot) {
+  status.style.display = "none";
+  status.textContent = "";
+  uploadedGrids.forEach(grid => grid.replaceChildren());
+  snapshot.forEach(documentSnapshot => {
+    const design = documentSnapshot.data();
+    if (typeof design.cat !== "string" || typeof design.imageUrl !== "string" || !design.imageUrl) {
+      console.warn("Skipping Firestore design with missing category or image URL:", documentSnapshot.id);
+      return;
+    }
+
+    const title = typeof design.title === "string" && design.title.trim()
+      ? design.title.trim()
+      : "Portfolio Design";
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const image = document.createElement("img");
+    image.src = design.imageUrl;
+    image.alt = title;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.style.cursor = "zoom-in";
+    image.addEventListener("click", () => window.openV(design.imageUrl, title));
+
+    const caption = document.createElement("h3");
+    caption.className = "firestore-design-title";
+    caption.textContent = title;
+    caption.style.cssText = "padding:12px;color:#f6df91;font-size:15px";
+
+    card.append(image, caption);
+    getUploadedGrid(design.cat).appendChild(card);
+  });
+}
+
+if (main) {
+  main.prepend(status);
+  onSnapshot(
+    collection(db, "designs"),
+    renderUploadedDesigns,
+    error => {
+      console.error("Could not load portfolio designs from Firestore.", error);
+      status.style.display = "block";
+      status.textContent = "Uploaded designs could not be loaded. Please try again later.";
+    }
+  );
+}
+</script>
+
 </body>
 </html>
