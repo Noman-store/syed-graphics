@@ -1115,7 +1115,8 @@ const firebaseConfig = {
   appId: "1:397717656809:web:a0799ccb3dc58b45e4cc78"
 };
 
-const db = getFirestore(initializeApp(firebaseConfig));
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 const categorySectionIds = {
   "Brand Identity": "brand",
   "Print Designs": "print",
@@ -1129,7 +1130,7 @@ const categorySectionIds = {
   "Other Designs": "other"
 };
 const uploadedGrids = new Map();
-const main = document.querySelector("main.wrap");
+const main = document.querySelector(".wrap");
 const status = document.createElement("p");
 status.setAttribute("role", "status");
 status.style.cssText = "display:none;color:#9eb5aa;text-align:center;margin:12px 0";
