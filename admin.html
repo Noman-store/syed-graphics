@@ -200,8 +200,11 @@ async function loadDesigns() {
 async function removeDesign(id) {
   if (!confirm("Kya aap yeh design delete karna chahte hain?")) return;
   try {
-    await window.deleteFirestoreDesign(id);
+    var cloudinaryImageRemains = await window.deleteFirestoreDesign(id);
     await loadDesigns();
+    if (cloudinaryImageRemains) {
+      alert("Design listing removed. The Cloudinary image remains in your Cloudinary account.");
+    }
   } catch (error) {
     console.error("Could not delete Firestore design.", error);
     document.getElementById("cloudList").textContent = "Design could not be deleted: " + error.message;
@@ -221,13 +224,6 @@ import {
   query,
   setDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {
-  deleteObject,
-  getDownloadURL,
-  getStorage,
-  ref,
-  uploadBytes
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
   projectId: "syed-graphics",
@@ -239,33 +235,45 @@ const firebaseConfig = {
 };
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const storage = getStorage(app);
+const CLOUD_NAME = "zsmodv3o";
+const UPLOAD_PRESET = "syed_graphics_777";
 
 window.saveFirestoreDesign = async function(design) {
+  const formData = new FormData();
+  formData.append("file", design.file);
+  formData.append("upload_preset", UPLOAD_PRESET);
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/" + CLOUD_NAME + "/image/upload",
+    { method: "POST", body: formData }
+  );
+  const uploadResult = await response.json();
+  if (!response.ok) {
+    throw new Error(uploadResult.error && uploadResult.error.message
+      ? uploadResult.error.message
+      : "Cloudinary upload failed with HTTP " + response.status + ".");
+  }
+  if (typeof uploadResult.secure_url !== "string" || typeof uploadResult.public_id !== "string") {
+    throw new Error("Cloudinary response did not include an image URL and public ID.");
+  }
+
   const designRef = doc(collection(db, "designs"));
-  const safeFileName = design.file.name.replace(/[^a-zA-Z0-9._-]/g, "_") || "design";
-  const imageRef = ref(storage, "designs/" + designRef.id + "/" + safeFileName);
-  let uploaded = false;
   try {
-    await uploadBytes(imageRef, design.file, { contentType: design.file.type });
-    uploaded = true;
-    const imageUrl = await getDownloadURL(imageRef);
     await setDoc(designRef, {
       cat: design.cat,
       title: design.title,
-      imageUrl: imageUrl,
+      imageUrl: uploadResult.secure_url,
       createdAt: Date.now(),
-      storagePath: imageRef.fullPath
+      cloudinaryPublicId: uploadResult.public_id
     });
   } catch (error) {
-    if (uploaded) {
-      try {
-        await deleteObject(imageRef);
-      } catch (cleanupError) {
-        console.error("Could not remove the unreferenced Firebase Storage upload.", cleanupError);
-      }
-    }
-    throw error;
+    console.error("Cloudinary upload succeeded but the Firestore record failed.", {
+      publicId: uploadResult.public_id,
+      error: error
+    });
+    throw new Error(
+      "Image uploaded, but Firestore could not save its record: " + error.message +
+      " (Cloudinary public ID: " + uploadResult.public_id + ")"
+    );
   }
 };
 
@@ -312,11 +320,9 @@ window.loadFirestoreDesigns = async function() {
 window.deleteFirestoreDesign = async function(id) {
   const designRef = doc(db, "designs", id);
   const snapshot = await getDoc(designRef);
-  const storagePath = snapshot.exists() ? snapshot.data().storagePath : null;
-  if (typeof storagePath === "string" && storagePath) {
-    await deleteObject(ref(storage, storagePath));
-  }
+  const design = snapshot.exists() ? snapshot.data() : {};
   await deleteDoc(designRef);
+  return typeof design.cloudinaryPublicId === "string" && !!design.cloudinaryPublicId;
 };
 </script>
 </body>
