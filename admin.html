@@ -139,16 +139,6 @@ function showSelectedFiles() {
     : "Koi bhi tadaad mein photos select karein; sab selected category mein add hongi.";
 }
 
-function readImageAsDataUrl(file) {
-  return new Promise(function(resolve, reject) {
-    var reader = new FileReader();
-    reader.onload = function() { resolve(reader.result); };
-    reader.onerror = function() { reject(new Error(file.name + " could not be read.")); };
-    reader.onabort = function() { reject(new Error(file.name + " read was cancelled.")); };
-    reader.readAsDataURL(file);
-  });
-}
-
 async function uploadAndSave() {
   var cat   = document.getElementById("pCat").value;
   var title = document.getElementById("pTitle").value.trim();
@@ -164,67 +154,170 @@ async function uploadAndSave() {
 
   btn.disabled = true;
   msg.style.color = "#f6df91";
-  var list;
+  var uploadedCount = 0;
+  var failures = [];
   try {
-    list = JSON.parse(localStorage.getItem("sg_cloud_designs") || "[]");
-    if (!Array.isArray(list)) throw new Error("Saved design data is invalid.");
-  } catch (error) {
-    msg.style.color = "#ff6b6b";
-    msg.textContent = "Saved designs could not be read. " + error.message;
-    btn.disabled = false;
-    return;
-  }
-
-  try {
-    var newDesigns = [];
     for (var index = 0; index < files.length; index++) {
-      msg.textContent = "Photo " + (index + 1) + " of " + files.length + " is being prepared...";
+      msg.textContent = "Photo " + (index + 1) + " of " + files.length + " is being uploaded...";
       var file = files[index];
       var fileTitle = file.name.replace(/\.[^.]+$/, "");
-      var imageUrl = await readImageAsDataUrl(file);
-      newDesigns.push({
-        id: Date.now() + index,
-        cat: cat,
-        title: title ? (files.length === 1 ? title : title + " — " + fileTitle) : fileTitle,
-        imageUrl: imageUrl
-      });
+      try {
+        await window.saveFirestoreDesign({
+          cat: cat,
+          title: title ? (files.length === 1 ? title : title + " — " + fileTitle) : fileTitle,
+          file: file
+        });
+        uploadedCount++;
+      } catch (error) {
+        console.error("Could not upload design file: " + file.name, error);
+        failures.push(file.name + ": " + error.message);
+      }
     }
 
-    localStorage.setItem("sg_cloud_designs", JSON.stringify(newDesigns.concat(list)));
     document.getElementById("pTitle").value = "";
     document.getElementById("pFile").value = "";
     showSelectedFiles();
-    msg.style.color = "#25D366";
-    msg.textContent = "✓ " + newDesigns.length + " photo(s) added to " + cat + ".";
-    loadDesigns();
-  } catch (error) {
-    msg.style.color = "#ff6b6b";
-    msg.textContent = error.name === "QuotaExceededError"
-      ? "Browser storage is full. No photos were saved; use fewer or smaller photos, or connect cloud storage."
-      : "Photos could not be saved: " + error.message;
+    msg.style.color = failures.length ? "#ff6b6b" : "#25D366";
+    msg.textContent = uploadedCount + " photo(s) published to Firestore in " + cat +
+      (failures.length ? ". Reselect failed photos to retry: " + failures.join("; ") : ".");
+    await loadDesigns();
   } finally {
     btn.disabled = false;
   }
 }
 
-function loadDesigns() {
+async function loadDesigns() {
   var box = document.getElementById("cloudList");
-  var list = JSON.parse(localStorage.getItem("sg_cloud_designs") || "[]");
-  if (!list.length) {
-    box.innerHTML = "<p>Abhi tak koi design upload nahi hua.</p>";
-    return;
+  box.textContent = "Loading designs from Firestore...";
+  try {
+    await window.loadFirestoreDesigns();
+  } catch (error) {
+    console.error("Could not load admin designs from Firestore.", error);
+    box.textContent = "Firestore designs could not be loaded: " + error.message;
   }
-  box.innerHTML = list.map(function(item) {
-    return '<div class="list-item"><div style="display:flex;align-items:center;gap:12px"><img src="' + item.imageUrl + '"><div><strong>' + item.title + '</strong><br><small style="color:#9eb5aa">' + item.cat + '</small></div></div><button class="del" onclick="removeDesign(' + item.id + ')">Delete</button></div>';
-  }).join("");
 }
 
-function removeDesign(id) {
-  var list = JSON.parse(localStorage.getItem("sg_cloud_designs") || "[]");
-  list = list.filter(function(i) { return i.id !== id; });
-  localStorage.setItem("sg_cloud_designs", JSON.stringify(list));
-  loadDesigns();
+async function removeDesign(id) {
+  if (!confirm("Kya aap yeh design delete karna chahte hain?")) return;
+  try {
+    await window.deleteFirestoreDesign(id);
+    await loadDesigns();
+  } catch (error) {
+    console.error("Could not delete Firestore design.", error);
+    document.getElementById("cloudList").textContent = "Design could not be deleted: " + error.message;
+  }
 }
+</script>
+<script type="module">
+import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  orderBy,
+  query,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  deleteObject,
+  getDownloadURL,
+  getStorage,
+  ref,
+  uploadBytes
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {
+  projectId: "syed-graphics",
+  apiKey: "AIzaSyB9QTgfqmovBRcL8dh_pTnNE6K7YMS_Zx8",
+  authDomain: "syed-graphics.firebaseapp.com",
+  storageBucket: "syed-graphics.firebasestorage.app",
+  messagingSenderId: "397717656809",
+  appId: "1:397717656809:web:a0799ccb3dc58b45e4cc78"
+};
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+window.saveFirestoreDesign = async function(design) {
+  const designRef = doc(collection(db, "designs"));
+  const safeFileName = design.file.name.replace(/[^a-zA-Z0-9._-]/g, "_") || "design";
+  const imageRef = ref(storage, "designs/" + designRef.id + "/" + safeFileName);
+  let uploaded = false;
+  try {
+    await uploadBytes(imageRef, design.file, { contentType: design.file.type });
+    uploaded = true;
+    const imageUrl = await getDownloadURL(imageRef);
+    await setDoc(designRef, {
+      cat: design.cat,
+      title: design.title,
+      imageUrl: imageUrl,
+      createdAt: Date.now(),
+      storagePath: imageRef.fullPath
+    });
+  } catch (error) {
+    if (uploaded) {
+      try {
+        await deleteObject(imageRef);
+      } catch (cleanupError) {
+        console.error("Could not remove the unreferenced Firebase Storage upload.", cleanupError);
+      }
+    }
+    throw error;
+  }
+};
+
+window.loadFirestoreDesigns = async function() {
+  const box = document.getElementById("cloudList");
+  const designsQuery = query(collection(db, "designs"), orderBy("createdAt", "desc"));
+  const snapshot = await getDocs(designsQuery);
+  box.replaceChildren();
+
+  if (snapshot.empty) {
+    box.textContent = "Abhi tak koi design upload nahi hua.";
+    return;
+  }
+
+  snapshot.forEach(documentSnapshot => {
+    const design = documentSnapshot.data();
+    const item = document.createElement("div");
+    item.className = "list-item";
+    const info = document.createElement("div");
+    info.style.cssText = "display:flex;align-items:center;gap:12px;min-width:0";
+    const image = document.createElement("img");
+    image.src = typeof design.imageUrl === "string" ? design.imageUrl : "";
+    image.alt = typeof design.title === "string" ? design.title : "Uploaded design";
+    const details = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = typeof design.title === "string" ? design.title : "Untitled design";
+    const category = document.createElement("small");
+    category.style.color = "#9eb5aa";
+    category.textContent = typeof design.cat === "string" ? design.cat : "Uncategorized";
+    details.append(title, document.createElement("br"), category);
+    info.append(image, details);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "del";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => window.removeDesign(documentSnapshot.id));
+    item.append(info, deleteButton);
+    box.appendChild(item);
+  });
+  console.log("Admin Firestore designs loaded:", snapshot.size);
+};
+
+window.deleteFirestoreDesign = async function(id) {
+  const designRef = doc(db, "designs", id);
+  const snapshot = await getDoc(designRef);
+  const storagePath = snapshot.exists() ? snapshot.data().storagePath : null;
+  if (typeof storagePath === "string" && storagePath) {
+    await deleteObject(ref(storage, storagePath));
+  }
+  await deleteDoc(designRef);
+};
 </script>
 </body>
 </html>
