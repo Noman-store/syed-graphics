@@ -1158,6 +1158,14 @@ const status = document.createElement("p");
 status.setAttribute("role", "status");
 status.style.cssText = "display:none;color:#9eb5aa;text-align:center;margin:12px 0";
 
+function getCloudinaryPreviewUrl(imageUrl) {
+  if (!imageUrl.startsWith("https://res.cloudinary.com/")) return imageUrl;
+  return imageUrl.replace(
+    "/image/upload/",
+    "/image/upload/f_auto,q_auto,w_900,c_limit/"
+  );
+}
+
 function getUploadedGrid(category) {
   const sectionId = categorySectionIds[category];
   let section = sectionId ? document.getElementById(sectionId) : null;
@@ -1220,7 +1228,7 @@ function renderUploadedDesigns(snapshot) {
     card.classList.add("firestore-design-card");
 
     const image = document.createElement("img");
-    image.src = imageUrl;
+    image.src = getCloudinaryPreviewUrl(imageUrl);
     image.alt = displayTitle;
     image.loading = "lazy";
     image.decoding = "async";

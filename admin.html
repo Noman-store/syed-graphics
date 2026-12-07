@@ -155,24 +155,36 @@ async function uploadAndSave() {
   btn.disabled = true;
   msg.style.color = "#f6df91";
   var uploadedCount = 0;
+  var completedCount = 0;
+  var nextFileIndex = 0;
   var failures = [];
   try {
-    for (var index = 0; index < files.length; index++) {
-      msg.textContent = "Photo " + (index + 1) + " of " + files.length + " is being uploaded...";
-      var file = files[index];
-      var fileTitle = file.name.replace(/\.[^.]+$/, "");
-      try {
-        await window.saveFirestoreDesign({
-          cat: cat,
-          title: title ? (files.length === 1 ? title : title + " — " + fileTitle) : fileTitle,
-          file: file
-        });
-        uploadedCount++;
-      } catch (error) {
-        console.error("Could not upload design file: " + file.name, error);
-        failures.push(file.name + ": " + error.message);
+    async function uploadNextFile() {
+      while (nextFileIndex < files.length) {
+        var index = nextFileIndex++;
+        var file = files[index];
+        var fileTitle = file.name.replace(/\.[^.]+$/, "");
+        try {
+          await window.saveFirestoreDesign({
+            cat: cat,
+            title: title ? (files.length === 1 ? title : title + " — " + fileTitle) : fileTitle,
+            file: file
+          });
+          uploadedCount++;
+        } catch (error) {
+          console.error("Could not upload design file: " + file.name, error);
+          failures.push(file.name + ": " + error.message);
+        }
+        completedCount++;
+        msg.textContent = completedCount + " of " + files.length +
+          " photo(s) processed; successful uploads appear on the site automatically.";
       }
     }
+    var workers = [];
+    for (var workerIndex = 0; workerIndex < Math.min(3, files.length); workerIndex++) {
+      workers.push(uploadNextFile());
+    }
+    await Promise.all(workers);
 
     document.getElementById("pTitle").value = "";
     document.getElementById("pFile").value = "";
@@ -238,6 +250,14 @@ const db = getFirestore(app);
 const CLOUD_NAME = "zsmodv3o";
 const UPLOAD_PRESET = "syed_graphics_777";
 
+function getCloudinaryThumbnailUrl(imageUrl) {
+  if (!imageUrl.startsWith("https://res.cloudinary.com/")) return imageUrl;
+  return imageUrl.replace(
+    "/image/upload/",
+    "/image/upload/f_auto,q_auto,w_180,h_180,c_fill/"
+  );
+}
+
 window.saveFirestoreDesign = async function(design) {
   const formData = new FormData();
   formData.append("file", design.file);
@@ -295,7 +315,9 @@ window.loadFirestoreDesigns = async function() {
     const info = document.createElement("div");
     info.style.cssText = "display:flex;align-items:center;gap:12px;min-width:0";
     const image = document.createElement("img");
-    image.src = typeof design.imageUrl === "string" ? design.imageUrl : "";
+    image.src = typeof design.imageUrl === "string"
+      ? getCloudinaryThumbnailUrl(design.imageUrl)
+      : "";
     image.alt = typeof design.title === "string" ? design.title : "Uploaded design";
     const details = document.createElement("div");
     const title = document.createElement("strong");
