@@ -837,6 +837,11 @@ function openSimPage() {
       mainWrap.insertBefore(sec, contact || null);
     }
     const existingGrid = sec.querySelector(".grid");
+    if (existingGrid) {
+      cat.insideDesigns = Array.from(existingGrid.querySelectorAll(".card img"))
+        .map(image => image.currentSrc || image.src)
+        .filter(Boolean);
+    }
 
     sec.innerHTML = `
       <div class="hero-poster">
@@ -879,27 +884,22 @@ function openSimPage() {
       }
     });
 
-    // Exact category grid se local + uploaded related designs dynamically lein.
+    // Exact category grid se sirf isi banner ke local + uploaded designs lein.
     const section = document.getElementById(cat.id);
-    const uploadedCards = section
-      ? Array.from(section.querySelectorAll(".grid .firestore-design-card"))
+    const categoryCards = section
+      ? Array.from(section.querySelectorAll(".grid .card"))
       : [];
-    const uploadedDesigns = uploadedCards.map(card => {
+    const allInside = categoryCards.map(card => {
       const image = card.querySelector("img");
-      const title = card.querySelector(".firestore-design-title");
+      const caption = card.querySelector(".firestore-design-title");
+      const titleText = caption
+        ? caption.textContent.trim()
+        : (image ? image.alt : cat.title);
       return {
         src: image ? image.currentSrc || image.src : "",
-        title: title ? title.textContent.trim() : cat.title
+        title: titleText || cat.title
       };
     }).filter(design => design.src);
-
-    const allInside = [
-      ...cat.insideDesigns.map((src, idx) => ({
-        src,
-        title: cat.title + " — Design #" + (idx + 1)
-      })),
-      ...uploadedDesigns
-    ];
     const escapeGalleryHtml = value => String(value)
       .replace(/&/g, "&amp;")
       .replace(/"/g, "&quot;")
@@ -951,11 +951,11 @@ function openSimPage() {
     const section = cat ? document.getElementById(catId) : null;
     if (!cat || !section) return;
 
-    const uploadedCount = section.querySelectorAll(".grid .firestore-design-card").length;
+    const categoryDesignCount = section.querySelectorAll(".grid .card").length;
     const button = section.querySelector(".hero-poster .bv");
     if (button) {
       button.textContent =
-        "👁 Open Designs (" + (cat.insideDesigns.length + uploadedCount) + ")";
+        "👁 Open Designs (" + categoryDesignCount + ")";
     }
   };
 })();
