@@ -774,14 +774,35 @@ function openSimPage() {
       }
     });
 
-    // Admin Panel se is category mein add kiye gaye naye designs bhi shamil karein
-    const savedProjects = JSON.parse(localStorage.getItem('sg_projects') || '[]');
-    let allInside = [...cat.insideDesigns];
-    savedProjects.forEach(p => {
-      if (p.cat === cat.title && p.images) {
-        allInside = allInside.concat(p.images);
-      }
-    });
+    // Exact category grid se local + uploaded related designs dynamically lein.
+    const section = document.getElementById(cat.id);
+    const uploadedCards = section
+      ? Array.from(section.querySelectorAll(".grid .firestore-design-card"))
+      : [];
+    const uploadedDesigns = uploadedCards.map(card => {
+      const image = card.querySelector("img");
+      const title = card.querySelector(".firestore-design-title");
+      return {
+        src: image ? image.currentSrc || image.src : "",
+        title: title ? title.textContent.trim() : cat.title
+      };
+    }).filter(design => design.src);
+
+    const allInside = [
+      ...cat.insideDesigns.map((src, idx) => ({
+        src,
+        title: cat.title + " — Design #" + (idx + 1)
+      })),
+      ...uploadedDesigns
+    ];
+    const escapeGalleryHtml = value => String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    const escapeGalleryJs = value => String(value)
+      .replace(/\\/g, "\\\\")
+      .replace(/'/g, "\\'");
 
     let simBox = document.getElementById("simDesignBox");
     if (!simBox) {
@@ -794,9 +815,9 @@ function openSimPage() {
     const contentHTML = allInside.length
       ? `<div class="sim-cards">${allInside.map((u, idx) => `
           <div class="sim-card">
-            <img src="${u}" alt="${cat.title} #${idx+1}" onclick="switchTopImg('${u}', '${cat.title} — Design #${idx+1}')">
+            <img src="${escapeGalleryHtml(u.src)}" alt="${escapeGalleryHtml(u.title)}" onclick="switchTopImg('${escapeGalleryJs(u.src)}', '${escapeGalleryJs(u.title)}')">
             <div class="sim-card-bar">
-              <button type="button" class="bv" onclick="switchTopImg('${u}', '${cat.title} — Design #${idx+1}')">👁 View Top</button>
+              <button type="button" class="bv" onclick="switchTopImg('${escapeGalleryJs(u.src)}', '${escapeGalleryJs(u.title)}')">👁 View Top</button>
               <a class="bw" href="${WA}" target="_blank" rel="noopener">💬 Order</a>
             </div>
           </div>`).join("")}</div>`
@@ -818,6 +839,19 @@ function openSimPage() {
         ${contentHTML}
       </div>
     `;
+  };
+
+  window.refreshCategoryBannerCount = function(catId) {
+    const cat = heroCategories.find(item => item.id === catId);
+    const section = cat ? document.getElementById(catId) : null;
+    if (!cat || !section) return;
+
+    const uploadedCount = section.querySelectorAll(".grid .firestore-design-card").length;
+    const button = section.querySelector(".hero-poster .bv");
+    if (button) {
+      button.textContent =
+        "👁 Open Designs (" + (cat.insideDesigns.length + uploadedCount) + ")";
+    }
   };
 })();
 
@@ -1209,6 +1243,11 @@ function renderUploadedDesigns(snapshot) {
   status.style.display = "none";
   status.textContent = "";
   document.querySelectorAll(".firestore-design-card").forEach(card => card.remove());
+  Object.values(categorySectionIds).forEach(sectionId => {
+    if (typeof window.refreshCategoryBannerCount === "function") {
+      window.refreshCategoryBannerCount(sectionId);
+    }
+  });
   let renderedCount = 0;
 
   snapshot.forEach(documentSnapshot => {
@@ -1252,6 +1291,10 @@ function renderUploadedDesigns(snapshot) {
     if (targetGrid) {
       targetGrid.appendChild(card);
       renderedCount++;
+      const sectionId = categorySectionIds[design.cat];
+      if (sectionId && typeof window.refreshCategoryBannerCount === "function") {
+        window.refreshCategoryBannerCount(sectionId);
+      }
     }
   });
   console.log("Firestore designs loaded:", {
