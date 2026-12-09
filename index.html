@@ -31,6 +31,12 @@ nav{position:sticky;top:0;z-index:100;background:rgba(4,14,9,.96);backdrop-filte
 .cat-nav{max-width:1100px;margin:0 auto 15px;padding:0 20px;display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
 .cat-nav a{background:var(--panel);border:1px solid #d4af3755;color:var(--gold-light);padding:7px 14px;border-radius:50px;font-size:12.5px;text-decoration:none;transition:.2s}
 .cat-nav a:hover{background:var(--gold);color:var(--bg)}
+.portfolio-search{max-width:760px;margin:0 auto 16px;padding:0 20px}
+.portfolio-search form{display:flex;align-items:center;gap:8px;background:#0a1d14;border:1.5px solid #d4af3788;border-radius:50px;padding:6px 7px 6px 16px}
+.portfolio-search input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:white;padding:8px 4px;font-size:14px}
+.portfolio-search input::placeholder{color:#9eb5aa}
+.portfolio-search button{border:0;border-radius:50px;background:var(--gold);color:#05120b;padding:10px 18px;font-weight:900;cursor:pointer}
+.search-result{max-width:760px;margin:8px auto 0;color:#f6df91;text-align:center;font-size:12px;min-height:18px}
 .wrap{max-width:1100px;margin:auto;padding:10px 20px 40px}
 .cat-sec{margin:48px 0;padding-top:8px}
 .hero-poster{max-width:570px;margin:0 auto 24px}
@@ -67,7 +73,10 @@ footer{border-top:1px solid #d4af374d;padding:22px;text-align:center;color:var(-
 .usr{background:var(--gold);color:#05120b;align-self:flex-end;font-weight:700}
 .ai-in{display:flex;border-top:1px solid #d4af3755}
 .ai-in input{min-width:0;flex:1;background:#05120b;border:0;color:white;padding:12px;outline:none}
-.ai-in button{background:var(--gold);border:0;padding:0 15px;font-weight:900;cursor:pointer}
+.ai-in button{background:var(--gold);border:0;padding:0 12px;font-weight:900;cursor:pointer}
+.ai-in .mic-btn{background:#25D366;color:#05120b;border-left:1px solid #05120b44;font-size:16px}
+.ai-in .mic-btn.listening{background:#ff6b6b;color:white;animation:micPulse 1s infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 5px #ff6b6b33}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:32px}.btns{justify-content:center}.hero h1{font-size:36px}.cover-box{max-width:520px}}
 @media(max-width:480px){nav{padding:11px 13px}.brand{font-size:16px}.nav-wa{font-size:11px;padding:7px 10px}.wrap{padding-left:13px;padding-right:13px}.cat-nav{padding:0 12px}.card img{max-height:420px}.hero-poster-bar{justify-content:center}.ai-btn{right:13px;bottom:13px}}
 .hero{max-width:1140px;margin:auto;padding:28px 20px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
@@ -112,6 +121,14 @@ footer{border-top:1px solid #d4af374d;padding:22px;text-align:center;color:var(-
     <span>ORIGINAL PORTFOLIO COVER · CLICK TO VIEW</span>
   </div>
 </section>
+
+<div class="portfolio-search">
+  <form id="portfolioSearchForm" onsubmit="searchPortfolio(event)">
+    <input id="portfolioSearchInput" type="search" placeholder="Search logo, print, packaging, menu, cards..." autocomplete="off" aria-label="Search portfolio categories and designs">
+    <button type="submit">🔍 Search</button>
+  </form>
+  <div id="portfolioSearchResult" class="search-result" role="status" aria-live="polite"></div>
+</div>
 
 <div class="cat-nav">
   <a href="#intro">Contents</a><a href="#brand">Brand Identity</a><a href="#print">Print Designs</a>
@@ -303,6 +320,7 @@ function sendCustomQuote() {
   <div class="ai-msg" id="aiMsg"><div class="bot">Assalam-o-Alaikum! Welcome to Syed Graphics. Ask me about logo design, branding, packaging, social media posts, or how to contact us.</div></div>
   <form class="ai-in" onsubmit="sendAI(event)">
     <input id="aiInput" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Your question">
+    <button type="button" class="mic-btn" id="aiMic" onclick="startAIVoice()" aria-label="Speak in Urdu or English">🎤</button>
     <button type="submit">Send</button>
   </form>
 </div>
@@ -433,37 +451,124 @@ function sendAI(e){
   if(!msg)return;
   addMessage(msg,'usr');input.value='';
   const q=msg.toLowerCase();
-  let answer='Thanks for contacting Syed Graphics! For prices, custom orders, and project details, please message us on WhatsApp: +92 347 7757127.';
-  let urduAnswer='قیمت، کسٹم آرڈر اور پراجیکٹ کی تفصیلات کے لیے براہِ کرم واٹس ایپ پر رابطہ کریں: +92 347 7757127۔';
-  if(q.includes('logo')||q.includes('brand')){
-    answer='We create logo designs and brand identity for businesses. Share your business name and design requirements on WhatsApp.';
-    urduAnswer='ہم کاروباروں کے لیے لوگو اور برانڈ آئیڈینٹیٹی ڈیزائن کرتے ہیں۔ اپنے کاروبار کا نام اور ڈیزائن کی تفصیل واٹس ایپ پر بھیجیں۔';
-  }else if(q.includes('pack')){
-    answer='We can help with packaging design. Send your product details and preferred style on WhatsApp.';
-    urduAnswer='ہم پیکیجنگ ڈیزائن میں آپ کی مدد کر سکتے ہیں۔ اپنی پروڈکٹ کی تفصیل اور پسندیدہ انداز واٹس ایپ پر بھیجیں۔';
-  }else if(q.includes('social')||q.includes('post')){
-    answer='We create social media posts and promotional graphics. Contact us on WhatsApp with your platform and design needs.';
-    urduAnswer='ہم سوشل میڈیا پوسٹس اور تشہیری ڈیزائن بناتے ہیں۔ اپنے پلیٹ فارم اور ڈیزائن کی ضرورت کے ساتھ واٹس ایپ پر رابطہ کریں۔';
-  }else if(q.includes('book')||q.includes('islamic')){
-    answer='We also showcase Islamic book and Islamic-themed graphic designs. Message us to discuss your project.';
-    urduAnswer='ہم اسلامی کتابوں اور اسلامی تھیم والے گرافک ڈیزائن بھی بناتے ہیں۔ اپنے پراجیکٹ پر بات کرنے کے لیے ہمیں پیغام بھیجیں۔';
-  }else if(q.includes('contact')||q.includes('whatsapp')||q.includes('number')){
-    answer='You can contact Syed Graphics on WhatsApp at +92 347 7757127.';
-    urduAnswer='آپ سَیّد گرافکس سے واٹس ایپ پر +92 347 7757127 پر رابطہ کر سکتے ہیں۔';
+  const urduText=/[\u0600-\u06FF]/.test(msg);
+  let answer;
+  if(q.includes('logo')||q.includes('brand')||q.includes('لوگو')||q.includes('برانڈ')){
+    answer=urduText
+      ?'Syed Graphics لوگو ڈیزائن اور مکمل برانڈ آئیڈینٹیٹی بناتا ہے: لوگو، رنگ، فونٹ، بزنس کارڈز، بینرز اور پیکیجنگ شامل ہیں۔ اپنے کاروبار کا نام اور ڈیزائن کی تفصیل واٹس ایپ پر بھیجیں۔'
+      :'Syed Graphics creates professional logos and complete brand identity: logo, colors, typography, business cards, banners, and packaging. Send your business name and requirements on WhatsApp.';
+  }else if(q.includes('print')||q.includes('پرنٹ')){
+    answer=urduText?'ہم پرنٹ ڈیزائن، فلائرز، کاتالوگ، بروشرز، پوسٹرز اور پرنٹ کے لیے تیار فائلیں بناتے ہیں۔':'We offer print design for flyers, catalogs, brochures, posters, stationery, and print-ready files.';
+  }else if(q.includes('pack')||q.includes('پیکیج')){
+    answer=urduText?'ہم لکسری پیکیجنگ، لیبل، پروڈکٹ باکس اور مکمل برانڈ پیکیجنگ ڈیزائن کرتے ہیں۔':'We design premium packaging, labels, product boxes, and complete brand packaging.';
+  }else if(q.includes('social')||q.includes('post')||q.includes('سوشل')){
+    answer=urduText?'ہم فیس بک اور انسٹا گرام پوسٹس، سوشل میڈیا کمپین، ایڈز، بینرز اور پروموشنل گرافکس بناتے ہیں۔':'We create Facebook and Instagram posts, social media campaigns, advertising graphics, banners, and promotional designs.';
+  }else if(q.includes('menu')||q.includes('restaurant')||q.includes('مین')||q.includes('ریسٹورنٹ')){
+    answer=urduText?'ہم ریسٹورنٹ مینو، فوڈ پوسٹر، ڈلیوری مینو، قیمت فہرست اور ہوٹل پروموشن ڈیزائن بناتے ہیں۔':'We design restaurant menus, food posters, delivery menus, price lists, hotel promotions, and print-ready menu cards.';
+  }else if(q.includes('card')||q.includes('business')||q.includes('کارڈ')){
+    answer=urduText?'ہم پروفیشنل بزنس کارڈز، لکسری VIP کارڈز اور پرنٹ کے لیے تیار ڈیزائن بناتے ہیں۔':'We create professional business cards, luxury VIP cards, double-sided layouts, and print-ready artwork.';
+  }else if(q.includes('book')||q.includes('islamic')||q.includes('کتاب')||q.includes('اسلامی')){
+    answer=urduText?'ہم اسلامی کتاب کے کورز، ٹائٹل، اندرونی لی آؤٹ، کالیگرافی اور اسلامی گرافک ڈیزائن بناتے ہیں۔':'We design Islamic book covers, titles, inner layouts, calligraphy, Islamic graphics, and related artwork.';
+  }else if(q.includes('trophy')||q.includes('award')||q.includes('ٹرافی')||q.includes('ایوارڈ')){
+    answer=urduText?'ہم ٹرافی، ایوارڈ ڈیزائن، سرٹیفکیٹس، تقریب کے پوسٹرز، گاڑی گرافکس اور کارپوریٹ ایونٹ ڈیزائن بناتے ہیں۔':'We design custom trophies, awards, certificates, event posters, corporate branding, and vehicle graphics.';
+  }else if(q.includes('contact')||q.includes('whatsapp')||q.includes('number')||q.includes('رابطہ')||q.includes('واٹس')){
+    answer=urduText?'Syed Graphics سے واٹس ایپ پر رابطہ کریں: +92 347 7757127۔':'Contact Syed Graphics on WhatsApp: +92 347 7757127.';
+  }else if(q.includes('service')||q.includes('services')||q.includes('خدمات')){
+    answer=urduText?'Syed Graphics کی خدمات: برانڈ آئیڈینٹیٹی، لوگو، پرنٹ، ایڈورٹائزنگ، پیکیجنگ، سوشل میڈیا، اسلامی بکس، اسلامی ڈیزائن، بزنس کارڈز، ریسٹورنٹ مینو، ایونٹ پوسٹرز، گاڑی گرافکس اور ٹرافی/ایوارڈ ڈیزائن۔':'Syed Graphics services include Brand Identity, Logos, Print, Advertising, Packaging, Social Media, Islamic Books, Islamic Designs, Business Cards, Restaurant Menus, Event Posters, Corporate & Vehicle Graphics, and Trophies/Awards.';
+  }else{
+    answer=urduText?'میں Syed Graphics کی خدمات میں مدد کر سکتا ہوں: برانڈنگ، لوگو، پرنٹ، پیکیجنگ، سوشل میڈیا، مینو، بزنس کارڈز، اسلامی ڈیزائن یا ٹرافی۔ اپنی ضرورت بتائیں۔':'I can help with Syed Graphics services: brand identity, logos, print, advertising, packaging, social media, menus, business cards, Islamic designs, event posters, vehicle graphics, and trophies.';
   }
   addMessage(answer,'bot');
   if('speechSynthesis' in window){
     window.speechSynthesis.cancel();
-    const englishUtterance=new SpeechSynthesisUtterance(answer);
-    englishUtterance.lang='en-US';
-    const urduUtterance=new SpeechSynthesisUtterance(urduAnswer);
-    urduUtterance.lang='ur-PK';
+    const utterance=new SpeechSynthesisUtterance(answer);
+    utterance.lang=urduText?'ur-PK':'en-US';
     const voices=window.speechSynthesis.getVoices();
-    urduUtterance.voice=voices.find(voice=>voice.lang.toLowerCase()==='ur-pk')
-      ||voices.find(voice=>voice.lang.toLowerCase().startsWith('ur'))
+    utterance.voice=voices.find(voice=>urduText
+      ?voice.lang.toLowerCase().startsWith('ur')
+      :voice.lang.toLowerCase().startsWith('en'))
       ||null;
-    englishUtterance.onend=()=>window.speechSynthesis.speak(urduUtterance);
-    window.speechSynthesis.speak(englishUtterance);
+    window.speechSynthesis.speak(utterance);
+  }
+}
+function startAIVoice(){
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const mic=document.getElementById('aiMic');
+  if(!Recognition){
+    addMessage('Voice input is not supported in this browser. Please type your question.','bot');
+    return;
+  }
+  const recognition=new Recognition();
+  recognition.lang='en-US';
+  recognition.interimResults=false;
+  recognition.continuous=false;
+  mic.classList.add('listening');
+  mic.textContent='●';
+  recognition.onresult=event=>{
+    const text=event.results[0][0].transcript;
+    document.getElementById('aiInput').value=text;
+    sendAI(new Event('submit'));
+  };
+  recognition.onerror=event=>{
+    addMessage('Voice input could not start: '+event.error+'. Please try again or type your question.','bot');
+  };
+  recognition.onend=()=>{
+    mic.classList.remove('listening');
+    mic.textContent='🎤';
+  };
+  recognition.start();
+}
+function searchPortfolio(e){
+  e.preventDefault();
+  const input=document.getElementById('portfolioSearchInput');
+  const result=document.getElementById('portfolioSearchResult');
+  const query=input.value.trim().toLower();
+  if(!query){
+    result.textContent='Please enter a category or design name.';
+    return;
+  }
+  const aliases=[
+    ['brand','brand','Brand Identity','logo'],
+    ['print','print','Print Designs','print'],
+    ['ads','ads','Advertising & Marketing','advertising','ad','marketing'],
+    ['packaging','packaging','Packaging Design','package','box','label'],
+    ['social','social','Social Media Designs','social media','instagram','facebook','post'],
+    ['ibooks','ibooks','Islamic Books','islamic book','book'],
+    ['idesigns','idesigns','Islamic Designs','islamic','calligraphy'],
+    ['cards','cards','Business Cards','business card','visiting card'],
+    ['menu','menu','Restaurant Menu','restaurant','food','menu card'],
+    ['custom-posters','custom-posters','Custom Graphic & Event Posters','poster','event','graphic'],
+    ['corporate-branding','corporate-branding','Corporate Branding & Vehicle Graphics','corporate','vehicle','branding','car graphics'],
+    ['custom-trophy-award','custom-trophy-award','Custom Trophy & Award Design','trophy','award','certificate']
+  ];
+  let sectionId=null;
+  for(const alias of aliases){
+    if(alias.slice(2).some(value=>query.includes(value.toLower())||value.toLower().includes(query))){
+      sectionId=alias[0];
+      break;
+    }
+  }
+  if(!sectionId){
+    const cards=Array.from(document.querySelectorAll('.cat-sec .card'));
+    const match=cards.find(card=>{
+      const haystack=(card.alt||card.textContent||'').toLower();
+      const image=card.querySelector('img');
+      return haystack.includes(query)||(image&&image.alt&&image.alt.toLower().includes(query));
+    });
+    if(match){
+      sectionId=match.closest('.cat-sec')?.id||null;
+    }
+  }
+  if(!sectionId){
+    result.textContent='No matching category or design found.';
+    return;
+  }
+  const section=document.getElementById(sectionId);
+  if(!section)return;
+  section.scrollIntoView({behavior:'smooth',block:'start'});
+  result.textContent='Showing: '+section.querySelector('h2')?.textContent.trim();
+  if(typeof window.openCategoryBanner==='function'){
+    window.openCategoryBanner(sectionId);
   }
 }
 function addMessage(text,kind){
