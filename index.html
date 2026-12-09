@@ -837,11 +837,9 @@ function openSimPage() {
       mainWrap.insertBefore(sec, contact || null);
     }
     const existingGrid = sec.querySelector(".grid");
-    if (existingGrid) {
-      cat.insideDesigns = Array.from(existingGrid.querySelectorAll(".card img"))
-        .map(image => image.currentSrc || image.src)
-        .filter(Boolean);
-    }
+    const categoryDesignCount = existingGrid
+      ? existingGrid.querySelectorAll(".card").length
+      : cat.insideDesigns.length;
 
     sec.innerHTML = `
       <div class="hero-poster">
@@ -850,7 +848,7 @@ function openSimPage() {
         <div class="hero-poster-bar">
           <h2>✦ ${cat.title}</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="bv" type="button" onclick="openCategoryBanner('${cat.id}')">👁 Open Designs (${cat.insideDesigns.length})</button>
+            <button class="bv" type="button" onclick="openCategoryBanner('${cat.id}')">👁 Open Designs (${categoryDesignCount})</button>
             <a class="bw" href="${WA}" target="_blank" rel="noopener">💬 WhatsApp</a>
           </div>
         </div>
@@ -876,6 +874,7 @@ function openSimPage() {
 
     const modal = document.getElementById("vModal") || document.getElementById("viewer");
     if (!modal) return;
+    modal.querySelectorAll("#simPage").forEach(page => page.classList.remove("open"));
 
     // Extra error text hide karein
     modal.querySelectorAll("div, p, span").forEach(el => {
