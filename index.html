@@ -119,6 +119,7 @@ footer{border-top:1px solid #d4af374d;padding:22px;text-align:center;color:var(-
   <a href="#ibooks">Islamic Books</a><a href="#idesigns">Islamic Designs</a><a href="#cards">Business Cards</a>
   <a href="#menu">Restaurant Menu</a><a href="#custom-posters">Custom Graphic &amp; Event Posters</a>
   <a href="#corporate-branding">Corporate Branding &amp; Vehicle Graphics</a><a href="#custom-trophy-award">Custom Trophy &amp; Award Design</a>
+  <a href="#other">Other Designs</a>
 </div>
 
 <main class="wrap">
@@ -170,6 +171,21 @@ footer{border-top:1px solid #d4af374d;padding:22px;text-align:center;color:var(-
   <section class="cat-sec" id="menu"><h2 class="section-title">Restaurant Menus</h2><div class="grid">
     <article class="card"><img src="assets/img(15).png" alt="Restaurant menu design" onclick="openV(this.src,'Restaurant Menu')"><div class="acts"><button class="bv" onclick="openV('assets/img(15).png','Restaurant Menu')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
   </div></section>
+  <section class="cat-sec" id="other"><h2 class="section-title">Other Designs</h2><div class="grid">
+    <article class="card"><img src="assets/img(16).png" alt="Other graphic design" onclick="openV(this.src,'Other Design')"><div class="acts"><button class="bv" onclick="openV('assets/img(16).png','Other Design')">👁 View Full</button><a class="bw" href="https://wa.me/923477757127" target="_blank" rel="noopener">💬 WhatsApp</a></div></article>
+  </div></section>
+  <section class="cat-sec" id="custom-posters">
+    <h2 class="section-title">Custom Graphic &amp; Event Posters</h2>
+    <div class="grid"></div>
+  </section>
+  <section class="cat-sec" id="corporate-branding">
+    <h2 class="section-title">Corporate Branding &amp; Vehicle Graphics</h2>
+    <div class="grid"></div>
+  </section>
+  <section class="cat-sec" id="custom-trophy-award">
+    <h2 class="section-title">Custom Trophy &amp; Award Design</h2>
+    <div class="grid"></div>
+  </section>
   <section class="contact" id="contact">
     <span class="badge">LET'S WORK TOGETHER</span>
     <h2 class="section-title">Have a design project?</h2>
@@ -673,23 +689,30 @@ function openSimPage() {
       insideDesigns: ["assets/img(34).png", "assets/img(35).png"]
     },
     {
+      id: "other",
+      title: "Other Designs",
+      badge: "CATEGORY 10 · HERO BANNER",
+      banner: "assets/img(36).png",
+      insideDesigns: ["assets/img(37).png", "assets/img(38).png", "assets/img(39).png", "assets/img(40).png", "assets/img(41).png"]
+    },
+    {
       id: "custom-posters",
       title: "Custom Graphic & Event Posters",
-      badge: "CATEGORY 10 · HERO BANNER",
+      badge: "CATEGORY 11 · HERO BANNER",
       banner: "assets/img(37).png",
       insideDesigns: ["assets/img(38).png"]
     },
     {
       id: "corporate-branding",
       title: "Corporate Branding & Vehicle Graphics",
-      badge: "CATEGORY 11 · HERO BANNER",
+      badge: "CATEGORY 12 · HERO BANNER",
       banner: "assets/img(39).png",
       insideDesigns: ["assets/img(40).png"]
     },
     {
       id: "custom-trophy-award",
       title: "Custom Trophy & Award Design",
-      badge: "CATEGORY 12 · HERO BANNER",
+      badge: "CATEGORY 13 · HERO BANNER",
       banner: "assets/img(41).png",
       insideDesigns: []
     }
@@ -705,10 +728,10 @@ function openSimPage() {
       sec = document.createElement("section");
       sec.className = "cat-sec";
       sec.id = cat.id;
-      const contactSection = document.getElementById("contact");
-      mainWrap.insertBefore(sec, contactSection);
+      const contact = document.getElementById("contact");
+      mainWrap.insertBefore(sec, contact || null);
     }
-    const localGrid = sec.querySelector(".grid");
+    const existingGrid = sec.querySelector(".grid");
 
     sec.innerHTML = `
       <div class="hero-poster">
@@ -723,8 +746,9 @@ function openSimPage() {
         </div>
       </div>
     `;
-    if (localGrid) sec.appendChild(localGrid);
-    else {
+    if (existingGrid) {
+      sec.appendChild(existingGrid);
+    } else {
       const grid = document.createElement("div");
       grid.className = "grid";
       sec.appendChild(grid);
@@ -1124,7 +1148,7 @@ button[onclick="sendCustomQuote()"]:hover {
 
 <script type="module">
 import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { collection, getFirestore, onSnapshot, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { collection, getFirestore, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   projectId: "syed-graphics",
@@ -1149,8 +1173,7 @@ const categorySectionIds = {
   "Restaurant Menu": "menu",
   "Custom Graphic & Event Posters": "custom-posters",
   "Corporate Branding & Vehicle Graphics": "corporate-branding",
-  "Custom Trophy & Award Design": "custom-trophy-award",
-  "Other Designs": "other"
+  "Custom Trophy & Award Design": "custom-trophy-award"
 };
 const uploadedGrids = new Map();
 const main = document.querySelector(".wrap");
@@ -1158,46 +1181,25 @@ const status = document.createElement("p");
 status.setAttribute("role", "status");
 status.style.cssText = "display:none;color:#9eb5aa;text-align:center;margin:12px 0";
 
-function getCloudinaryPreviewUrl(imageUrl) {
-  if (!imageUrl.startsWith("https://res.cloudinary.com/")) return imageUrl;
-  return imageUrl.replace(
-    "/image/upload/",
-    "/image/upload/f_auto,q_auto,w_900,c_limit/"
-  );
-}
-
 function getUploadedGrid(category) {
   const sectionId = categorySectionIds[category];
-  let section = sectionId ? document.getElementById(sectionId) : null;
-
+  if (!sectionId) {
+    console.warn("Ignoring uploaded design for unmapped category:", category);
+    return null;
+  }
+  const section = document.getElementById(sectionId);
   if (!section) {
-    section = document.createElement("section");
-    section.className = "cat-sec";
-    section.id = sectionId || `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-    const heading = document.createElement("h2");
-    heading.className = "section-title";
-    heading.textContent = category;
-    section.appendChild(heading);
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    grid.dataset.firestoreCategory = category;
-    section.appendChild(grid);
-    const contact = document.getElementById("contact");
-    const contactSection = contact ? contact.closest(".cat-sec") || contact : null;
-    main.insertBefore(section, contactSection);
-    uploadedGrids.set(category, grid);
-    return grid;
+    console.warn("No existing banner section found for category:", category, sectionId);
+    return null;
   }
 
   let grid = uploadedGrids.get(category);
   if (!grid) {
     grid = section.querySelector(".grid");
     if (!grid) {
-      grid = document.createElement("div");
-      grid.className = "grid";
-      section.appendChild(grid);
+      console.warn("No existing designs grid found for category:", category, sectionId);
+      return null;
     }
-    grid.dataset.firestoreCategory = category;
     uploadedGrids.set(category, grid);
   }
   return grid;
@@ -1206,51 +1208,62 @@ function getUploadedGrid(category) {
 function renderUploadedDesigns(snapshot) {
   status.style.display = "none";
   status.textContent = "";
-  uploadedGrids.forEach(grid => {
-    grid.querySelectorAll(".firestore-design-card").forEach(card => card.remove());
-  });
+  document.querySelectorAll(".firestore-design-card").forEach(card => card.remove());
   let renderedCount = 0;
-  [...snapshot.docs].reverse().forEach(documentSnapshot => {
-    const data = documentSnapshot.data();
-    const cat = data.cat;
-    const title = data.title;
-    const imageUrl = data.imageUrl;
-    if (typeof cat !== "string" || typeof imageUrl !== "string" || !imageUrl.trim()) {
+
+  snapshot.forEach(documentSnapshot => {
+    const design = documentSnapshot.data();
+    if (typeof design.cat !== "string" || typeof design.imageUrl !== "string" || !design.imageUrl) {
       console.warn("Skipping Firestore design with missing category or image URL:", documentSnapshot.id);
       return;
     }
 
-    const displayTitle = typeof title === "string" && title.trim()
-      ? title.trim()
+    const title = typeof design.title === "string" && design.title.trim()
+      ? design.title.trim()
       : "Portfolio Design";
     const card = document.createElement("article");
     card.className = "card";
     card.classList.add("firestore-design-card");
 
     const image = document.createElement("img");
-    image.src = getCloudinaryPreviewUrl(imageUrl);
-    image.alt = displayTitle;
+    image.src = design.imageUrl;
+    image.alt = title;
     image.loading = "lazy";
     image.decoding = "async";
     image.style.cursor = "zoom-in";
-    image.addEventListener("click", () => window.openV(imageUrl, displayTitle));
+    image.addEventListener("click", () => window.openV(design.imageUrl, title));
+
+    const actions = document.createElement("div");
+    actions.className = "acts";
+    const viewButton = document.createElement("button");
+    viewButton.className = "bv";
+    viewButton.type = "button";
+    viewButton.textContent = "👁 View Full";
+    viewButton.addEventListener("click", () => window.openV(design.imageUrl, title));
+    actions.appendChild(viewButton);
 
     const caption = document.createElement("h3");
     caption.className = "firestore-design-title";
-    caption.textContent = displayTitle;
+    caption.textContent = title;
     caption.style.cssText = "padding:12px;color:#f6df91;font-size:15px";
 
-    card.append(image, caption);
-    getUploadedGrid(cat).prepend(card);
-    renderedCount++;
+    card.append(image, actions, caption);
+    const targetGrid = getUploadedGrid(design.cat);
+    if (targetGrid) {
+      targetGrid.appendChild(card);
+      renderedCount++;
+    }
   });
-  console.log("Firestore designs loaded:", { total: snapshot.size, rendered: renderedCount });
+  console.log("Firestore designs loaded:", {
+    total: snapshot.size,
+    rendered: renderedCount
+  });
 }
 
 if (main) {
   main.prepend(status);
   onSnapshot(
-    query(collection(db, "designs"), orderBy("createdAt", "desc")),
+    collection(db, "designs"),
     renderUploadedDesigns,
     error => {
       console.error("Could not load portfolio designs from Firestore.", error);
