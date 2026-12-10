@@ -701,9 +701,6 @@ function openSimPage() {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)) !important;
   gap: 24px !important;
 }
-.cat-sec .grid > .firestore-design-card {
-  display: none !important;
-}
 .cat-sec:not(#intro) .hero-poster {
   max-width: 960px !important;
   margin: 0 auto 28px !important;
@@ -889,19 +886,18 @@ function openSimPage() {
     // Exact category grid se sirf isi banner ke local + uploaded designs lein.
     const section = document.getElementById(cat.id);
     const categoryCards = section
-      ? Array.from(section.querySelectorAll(".grid .card"))
+      ? Array.from(section.querySelectorAll(".grid .card:not(.firestore-design-card)"))
       : [];
-    const allInside = categoryCards.map(card => {
+    const localDesigns = categoryCards.map(card => {
       const image = card.querySelector("img");
-      const caption = card.querySelector(".firestore-design-title");
-      const titleText = caption
-        ? caption.textContent.trim()
-        : (image ? image.alt : cat.title);
       return {
         src: image ? image.currentSrc || image.src : "",
-        title: titleText || cat.title
+        title: image && image.alt ? image.alt : cat.title
       };
     }).filter(design => design.src);
+    const uploadedDesigns = (window.firestoreDesignsByCategory &&
+      window.firestoreDesignsByCategory.get(cat.title)) || [];
+    const allInside = [...localDesigns, ...uploadedDesigns];
     const escapeGalleryHtml = value => String(value)
       .replace(/&/g, "&amp;")
       .replace(/"/g, "&quot;")
@@ -953,11 +949,13 @@ function openSimPage() {
     const section = cat ? document.getElementById(catId) : null;
     if (!cat || !section) return;
 
-    const categoryDesignCount = section.querySelectorAll(".grid .card").length;
+    const localDesignCount = section.querySelectorAll(".grid .card:not(.firestore-design-card)").length;
+    const uploadedDesignCount = (window.firestoreDesignsByCategory &&
+      window.firestoreDesignsByCategory.get(cat.title) || []).length;
     const button = section.querySelector(".hero-poster .bv");
     if (button) {
       button.textContent =
-        "👁 Open Designs (" + categoryDesignCount + ")";
+        "👁 Open Designs (" + (localDesignCount + uploadedDesignCount) + ")";
     }
   };
 })();
@@ -1317,6 +1315,7 @@ const categorySectionIds = {
   "Custom Trophy & Award Design": "custom-trophy-award"
 };
 const uploadedGrids = new Map();
+window.firestoreDesignsByCategory = window.firestoreDesignsByCategory || new Map();
 const main = document.querySelector(".wrap");
 const status = document.createElement("p");
 status.setAttribute("role", "status");
@@ -1350,11 +1349,7 @@ function renderUploadedDesigns(snapshot) {
   status.style.display = "none";
   status.textContent = "";
   document.querySelectorAll(".firestore-design-card").forEach(card => card.remove());
-  Object.values(categorySectionIds).forEach(sectionId => {
-    if (typeof window.refreshCategoryBannerCount === "function") {
-      window.refreshCategoryBannerCount(sectionId);
-    }
-  });
+  window.firestoreDesignsByCategory.clear();
   let renderedCount = 0;
 
   snapshot.forEach(documentSnapshot => {
@@ -1367,41 +1362,18 @@ function renderUploadedDesigns(snapshot) {
     const title = typeof design.title === "string" && design.title.trim()
       ? design.title.trim()
       : "Portfolio Design";
-    const card = document.createElement("article");
-    card.className = "card";
-    card.classList.add("firestore-design-card");
-
-    const image = document.createElement("img");
-    image.src = design.imageUrl;
-    image.alt = title;
-    image.loading = "lazy";
-    image.decoding = "async";
-    image.style.cursor = "zoom-in";
-    image.addEventListener("click", () => window.openV(design.imageUrl, title));
-
-    const actions = document.createElement("div");
-    actions.className = "acts";
-    const viewButton = document.createElement("button");
-    viewButton.className = "bv";
-    viewButton.type = "button";
-    viewButton.textContent = "👁 View Full";
-    viewButton.addEventListener("click", () => window.openV(design.imageUrl, title));
-    actions.appendChild(viewButton);
-
-    const caption = document.createElement("h3");
-    caption.className = "firestore-design-title";
-    caption.textContent = title;
-    caption.style.cssText = "padding:12px;color:#f6df91;font-size:15px";
-
-    card.append(image, actions, caption);
     const targetGrid = getUploadedGrid(design.cat);
-    if (targetGrid) {
-      targetGrid.appendChild(card);
-      renderedCount++;
-      const sectionId = categorySectionIds[design.cat];
-      if (sectionId && typeof window.refreshCategoryBannerCount === "function") {
-        window.refreshCategoryBannerCount(sectionId);
-      }
+    if (!targetGrid) return;
+
+    const categoryDesigns = window.firestoreDesignsByCategory.get(design.cat) || [];
+    categoryDesigns.push({ src: design.imageUrl, title });
+    window.firestoreDesignsByCategory.set(design.cat, categoryDesigns);
+    renderedCount++;
+  });
+
+  Object.entries(categorySectionIds).forEach(([category, sectionId]) => {
+    if (typeof window.refreshCategoryBannerCount === "function") {
+      window.refreshCategoryBannerCount(sectionId);
     }
   });
   console.log("Firestore designs loaded:", {
